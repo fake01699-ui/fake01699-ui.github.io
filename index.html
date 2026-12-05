@@ -184,6 +184,9 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .ovl .cmpr img{border-radius:12px}
 .ovl .ovt{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
 @media (orientation:landscape){.ovl .cmpr,.ovl .cmph{grid-template-columns:110px 1fr;gap:12px}.ovl .cmph b{display:block}.ovl .cmpr>.cl{display:block}.ovl .cmpr small{display:block}.ovl .ovt{display:none}.ovl .cmp{max-width:1100px;margin:0 auto}}
+.plan{margin-top:12px}
+.plb p{font-size:15px;line-height:1.45;margin:0 0 10px}
+.plb p.now{background:#F1E8FF;border-radius:12px;padding:8px 10px;margin-left:-4px;margin-right:-4px}
 .lightchk{margin-top:10px;font-size:14.5px;line-height:1.4;color:var(--soft);background:var(--card);border-radius:16px;padding:10px 12px}
 .lightchk.ok{color:#2E7D5B}
 .lightchk.warn{background:#FFF1D6;color:#5A3A00}
@@ -421,6 +424,7 @@ textarea{min-height:92px;resize:vertical}
  .f-spot{background:#5A2A3A}
  .qwarn,.lightchk.warn{background:#3F2F10;color:#FFE3A8}
  .lightchk.ok{color:#7FD3AE}
+ .plb p.now{background:#33264A}
  .cmpr .cl .lt{color:#F2B26B}
  .ctrc{fill:#241A33;fill-opacity:.95}
  .res button{background:#2B2040}
@@ -577,10 +581,34 @@ function dayInfo(m,n){
   if(cl==='plan')lab.push('Testtag');
   return {s,d,ts,cd,cl,r,hp,label:lab.join(', ')};
 }
+/* Testplan: wann 1x, wann 2x am Tag. Eisprung-Schätzung aus früheren positiven Tests, sonst aus der Zykluslänge */
+function testPlan(m){
+  const c=m.cur;if(!c||m.planFrom==null)return null;
+  const pd=m.done.filter(x=>x.pos!=null).map(x=>x.pos-x.start+1);
+  let ovd=null,src='none';
+  if(pd.length){ovd=Math.round(pd.reduce((a,b)=>a+b,0)/pd.length)+1;src='pos'}
+  else if(m.L){ovd=m.L-14;src='len'}
+  let from2=ovd!=null?c.start+ovd-5:c.start+9,to2=ovd!=null?c.start+ovd:c.start+19;
+  from2=Math.max(from2,m.planFrom);if(m.nextStart!=null)to2=Math.min(to2,m.nextStart-1);
+  if(to2<from2)to2=from2;
+  return {from1:m.planFrom,from2,to2,src,end:Math.max(m.planEnd,to2)};
+}
+const T1='zwischen 14 und 18 Uhr',T2A='11 bis 13 Uhr',T2B='18 bis 21 Uhr';
+function planCard(m){
+  const p=testPlan(m);if(!p)return '';
+  const cd=n=>n-m.cur.start+1,T=m.T,now2=T>=p.from2&&T<=p.to2;
+  const src={pos:'Berechnet aus deinen bisherigen positiven Tests.',len:`Berechnet aus deiner Zykluslänge von ${m.L} Tagen.`,none:'Deine Zykluslänge ist noch unbekannt, deshalb ist das Fenster etwas breiter.'}[p.src];
+  return `<details class="tipd plan" ${now2?'open':''}><summary><span aria-hidden="true">⏰</span> Dein Testplan${now2?' · heute 2×':''}</summary><div class="plb">
+   <p><b>1× am Tag</b> ab ${esc(f(p.from1))} (Zyklustag ${cd(p.from1)}), am besten <b>${T1}</b>.</p>
+   <p class="${now2?'now':''}"><b>2× am Tag</b> vom ${esc(f(p.from2))} bis ${esc(f(p.to2))} (Zyklustag ${cd(p.from2)} bis ${cd(p.to2)}): gegen <b>${T2A}</b> und <b>${T2B}</b>, mindestens 6 Stunden Abstand. ${src}</p>
+   <p><b>Auch sonst 2×</b>, sobald die T-Linie sichtbar dunkler wird als an den Tagen davor, oder bei Eisprung-Anzeichen wie klarem, dehnbarem Zervixschleim oder einem Ziehen im Unterbauch.</p>
+   <p><b>Vor dem Test:</b> nicht den ersten Morgenurin nehmen, etwa 3 Stunden nicht auf die Toilette und in den 2 Stunden davor wenig trinken.</p>
+   <p class="muted small">Warum: LH wird oft in den frühen Morgenstunden gebildet und ist erst einige Stunden später im Urin. Der Anstieg kann kürzer als ein Tag sein. Mit zwei Tests am Tag verpasst du ihn deutlich seltener.</p></div></details>`;
+}
 function statusOf(m){
   const c=m.cur;if(!c)return null;
   const T=m.T,ts=testStart(m.L),today=m.tests.filter(t=>t.n===T),r=bestResult(today);
-  const when='Am besten zwischen 10 und 20 Uhr, nicht mit dem ersten Morgenurin. Etwa 2 Stunden vorher wenig trinken.';
+  const when=`Einmal am Tag, am besten ${T1}. Nicht mit dem ersten Morgenurin, etwa 2 Stunden vorher wenig trinken.`;
   if(c.pos!=null&&T<=c.pos+2){
     if(T===c.pos)return{h:'Test positiv',d:`Eisprung wahrscheinlich in 24 bis 48 Stunden, also am ${f(T+1)} oder ${f(T+2)}.`,fert:1};
     return{h:'Besonders fruchtbare Tage',d:`Dein Test war am ${f(c.pos)} positiv. Eisprung wahrscheinlich am ${f(c.pos+1)} oder ${f(c.pos+2)}.`,fert:1};
@@ -600,20 +628,20 @@ function statusOf(m){
     const dpo=T-pt.ov;
     return{h:`Tag ${dpo} nach dem Eisprung`,d:`Ein Schwangerschaftstest ist ab dem ${f(pt.from)} sinnvoll. Vorher kann er negativ sein, obwohl du schwanger bist.`,dpo};
   }
-  if(c.pos==null&&T>=c.start+4){
-    const rec=null&&m.tests.filter(t=>t.ratio!=null&&t.n>=T-1&&t.n<=T).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')))[0];
-    if(rec&&rec.ratio>=.5&&rec.ratio<1){
-      const nToday=m.tests.filter(t=>t.n===T).length;
-      if(rec.n===T&&nToday===1)return{h:'Heute Abend nochmal testen',d:`Dein Wert steigt (${fr(rec.ratio)}). Ein zweiter Test am Abend, spätestens gegen 20 Uhr, hilft, den kurzen LH-Anstieg nicht zu verpassen.`};
-      if(rec.n===T-1&&nToday===0)return{h:'Heute zweimal testen',d:`Gestern lag dein Wert bei ${fr(rec.ratio)} und steigt. Teste heute einmal am späten Vormittag und einmal am Abend.`};
-    }
-  }
+  const pl=testPlan(m),nT=today.length;
   if(T<m.planFrom)return{h:`Test ab ${f(m.planFrom)}`,d:m.L?`Das ist Zyklustag ${ts}, passend zu ${m.L} Tagen Zykluslänge.`:'Deine Zykluslänge ist noch unbekannt, deshalb startest du an Zyklustag 5.'};
-  if(T<=m.planEnd){
-    if(r==='negativ')return{h:'Heute negativ',d:'Morgen weiter testen, bis der Test positiv ist.'};
+  if(pl&&T<=pl.end){
     if(r==='ungueltig')return{h:'Test ungültig',d:'Wiederhole ihn mit einem neuen Streifen.'};
+    const two=T>=pl.from2&&T<=pl.to2,two1=T+1>=pl.from2&&T+1<=pl.to2;
+    if(two){
+      if(nT===0)return{h:'Heute zweimal testen',d:`Jetzt ist dein LH-Anstieg am wahrscheinlichsten, und er kann kürzer als ein Tag sein. 1. Test gegen ${T2A}, 2. Test gegen ${T2B}.`};
+      if(nT===1)return{h:'Heute Abend nochmal testen',d:`Zweiter Test gegen ${T2B}, mindestens 6 Stunden nach dem ersten.`};
+      return{h:'Heute zweimal negativ',d:two1?'Morgen wieder zweimal testen.':'Morgen weiter testen, ab dann einmal am Tag.'};
+    }
+    if(r==='negativ')return{h:'Heute negativ',d:'Morgen weiter testen'+(two1?`, ab morgen zweimal am Tag (gegen ${T2A} und ${T2B}).`:`, wieder ${T1}.`)};
     return{h:'Heute testen',d:when};
   }
+  if(c.pos==null&&(m.nextStart==null||T<m.nextStart))return{h:'Noch kein positiver Test',d:`Der LH-Anstieg ist manchmal sehr kurz oder kommt später als erwartet. Du kannst bis zur nächsten Blutung weiter einmal am Tag testen, ${T1}.`+(m.nextStart!=null?` Nächste Blutung etwa am ${f(m.nextStart)}.`:'')};
   return{h:'Noch kein positiver Test',d:m.nextStart!=null?`Nächste Blutung etwa am ${f(m.nextStart)}.`:'Trag die nächste Blutung ein, sobald sie beginnt.'};
 }
 
@@ -1084,7 +1112,7 @@ function vKal(m){
 }
 function vTests(m){
   const all=m.allTests.slice().sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
-  let body=`${timerBtn()}<button class="btn full" data-a="newtest" data-v="${todayS()}">Test eintragen</button>`;
+  let body=`${timerBtn()}<button class="btn full" data-a="newtest" data-v="${todayS()}">Test eintragen</button>${planCard(m)}`;
   if(!all.length)return page(body+`<details class="tipd rgd" style="margin-top:14px" open><summary><span aria-hidden="true">🔍</span>So liest du den Streifen ab</summary>${readGuide()}</details><p class="muted" style="margin-top:16px">Hier siehst du später alle Teststreifen untereinander. Fotografier sie immer quer mit dem Griff rechts und bei gutem Licht. Dann kannst du sie leicht vergleichen und den T/C-Wert messen.</p>`,'Deine Tests');
   body+=`<details class="tipd rgd" style="margin-top:14px"><summary><span aria-hidden="true">🔍</span>So liest du den Streifen ab</summary>${readGuide()}</details>`;
   // Pro Zyklus eine Liste: alle Streifen untereinander, ausgerichtet
