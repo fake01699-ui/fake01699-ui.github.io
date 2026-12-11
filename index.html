@@ -297,6 +297,22 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .wd{text-align:center;font-size:13px;color:var(--soft);padding-bottom:4px}
 .cell{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:56px;padding-top:2px}
 .cell.other{visibility:hidden}
+.cell.sel{background:rgba(122,63,224,.12);border-radius:14px;box-shadow:inset 0 0 0 2px rgba(122,63,224,.45)}
+.dd{background:var(--card);border-radius:24px;padding:14px 16px 8px;margin:12px 0}
+.ddh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ddh h3{font:italic 400 21px var(--serif)}
+.ddh .btn{min-height:42px;padding:0 16px;font-size:15px;flex:none}
+.ddhint{font-size:13.5px;font-weight:600;color:#7A3FE0;margin-bottom:6px}
+.ddr{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.ddi{width:24px;text-align:center;font-size:17px;flex:none}
+.ddr>span:last-child{flex:1;min-width:0;font-size:15.5px}
+.ddr small{display:block;font-size:12.5px;color:var(--soft);margin-bottom:1px}
+.ddc{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.ddc i{font-style:normal;font-size:13.5px;background:rgba(122,63,224,.1);border-radius:12px;padding:3px 10px}
+.ddt{display:block;width:100%;text-align:left;margin-top:4px}
+.ddtl{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ddtl small{display:inline;margin:0}
+.ddt.pos b{color:#7A3FE0}
+.ddt img{display:block;width:100%;aspect-ratio:22/7;object-fit:contain;border-radius:8px;background:#EFE7F3;margin-top:5px}
+.ddt img.cut{object-fit:cover;background:#fff}
 .dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-variant-numeric:tabular-nums}
 .f-leicht{background:linear-gradient(#FBC1CF,#F08CA8)}
 .f-mittel{background:linear-gradient(#F57C9B,#D93A68);color:#fff}
@@ -425,6 +441,8 @@ textarea{min-height:92px;resize:vertical}
  .qwarn,.lightchk.warn{background:#3F2F10;color:#FFE3A8}
  .lightchk.ok{color:#7FD3AE}
  .plb p.now{background:#33264A}
+ .ddhint,.ddt.pos b{color:#C3A0FF}
+ .ddt img{background:#2A1F3B}
  .cmpr .cl .lt{color:#F2B26B}
  .ctrc{fill:#241A33;fill-opacity:.95}
  .res button{background:#2B2040}
@@ -496,7 +514,7 @@ async function enc(k,bytes){const iv=rnd(12);return {iv,ct:new Uint8Array(await 
 const dec=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.iv},k,b.ct);
 
 /* ---------- Sitzung ---------- */
-let bloomNext=true,settingsOpen=false,remembered=false,qdel=null;
+let bloomNext=true,settingsOpen=false,remembered=false,qdel=null,kSel=null;
 let KEY=null,S=null,tab='heute',vy,vm,SHEET=null,TF=null,photoCache=new Map(),saveChain=Promise.resolve(),saveT=null,bk=null;
 const blank=()=>({v:1,settings:{cycleLen:null},days:{},tests:[],lastBackup:null});
 function persist(){
@@ -1094,16 +1112,45 @@ function vHeute(m){
 }
 const timerFab=()=>tEnd||isMan()||!['heute','tests'].includes(tab)?'':`<button class="tfab" data-a="timer" aria-label="5-Minuten-Ablese-Timer starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l-1.5 1.5"/></svg>Timer</button>`;
 const timerBtn=()=>`<button class="timerb" data-a="timer" ${tEnd?'disabled':''}><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l-1.5 1.5"/></svg></span><span><b>Ablese-Timer</b><small>${tEnd?'Läuft gerade, oben siehst du die Zeit':'Streifen eingetaucht? 5 Minuten bis zum Ablesen'}</small></span><span class="go">${tEnd?'läuft':'Start'}</span></button>`;
+/* Tagesübersicht unter dem Kalender */
+function dayDetail(m,s){
+  const n=num(s),d=S.days[s]||{},c=m.cycleOf(n),ts=m.allTests.filter(t=>t.n===n).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const rows=[],fut=n>m.T;
+  if(d.flow)rows.push(['🩸','Blutung',FLOW[d.flow]]);
+  if(d.mucus)rows.push(['💧','Zervixschleim / Ausfluss',d.mucus]);
+  if((d.symptoms||[]).length)rows.push(['🌡️','Beschwerden und Stimmung',`<span class="ddc">${d.symptoms.map(x=>`<i>${esc(x)}</i>`).join('')}</span>`,1]);
+  if(d.sex)rows.push(['♥','Sex','Ja']);
+  if(d.folic)rows.push(['💊','Folsäure','Genommen']);
+  if(d.temp)rows.push(['🌡','Basaltemperatur',String(d.temp).replace('.',',')+' °C']);
+  if(d.note)rows.push(['📝','Notiz',esc(d.note).replace(/\n/g,'<br>'),1]);
+  const hints=[];
+  if(m.fert.has(n))hints.push('Besonders fruchtbarer Tag');
+  if(m.pred.has(n))hints.push('Blutung erwartet');
+  if(fut&&m.cur&&m.cur.pos==null&&n>=m.planFrom&&n<=m.planEnd)hints.push('Testtag');
+  const tl=ts.map(t=>`<button class="ddt${t.result==='positiv'?' pos':''}" data-a="edittest" data-v="${esc(t.id)}">
+     <span class="ddtl"><b>${t.type==='hcg'?'Schwangerschaftstest':'Ovulationstest'}: ${esc(RES[t.result])}${t.result==='positiv'?' ✦':''}</b><small>${t.time?esc(t.time)+' Uhr':''}</small></span>
+     ${t.photo?photoImg(t,'Teststreifen vom '+fs(n)):''}</button>`).join('');
+  const empty=!rows.length&&!ts.length;
+  return `<section class="dd" aria-live="polite"><div class="ddh"><div><h3>${esc(fW.format(new Date(n*864e5)))}</h3>${c&&n>=c.start?`<span class="muted small">Zyklustag ${n-c.start+1}</span>`:''}</div>
+    ${fut?'':`<button class="btn line" data-a="day" data-v="${s}">${empty?'Eintragen':'Bearbeiten'}</button>`}</div>
+    ${hints.length?`<p class="ddhint">${hints.map(esc).join(' · ')}</p>`:''}
+    ${rows.map(([ic,l,v,raw])=>`<div class="ddr"><span class="ddi" aria-hidden="true">${ic}</span><span><small>${l}</small>${raw?v:esc(v)}</span></div>`).join('')}
+    ${tl?`<div class="ddr"><span class="ddi" aria-hidden="true">🧪</span><span><small>Tests</small>${tl}</span></div>`:''}
+    ${empty?`<p class="muted small" style="margin:6px 0 2px">${fut?'Dieser Tag liegt in der Zukunft.':'Für diesen Tag ist nichts eingetragen.'}</p>`:''}
+  </section>`;
+}
 function vKal(m){
   if(vy==null){const d=new Date();vy=d.getFullYear();vm=d.getMonth()}
+  if(kSel==null)kSel=todayS();
   const first=Date.UTC(vy,vm,1)/864e5,dim=new Date(Date.UTC(vy,vm+1,0)).getUTCDate();
   const lead=(new Date(first*864e5).getUTCDay()+6)%7;
   let cells=['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="wd">${d}</div>`).join('');
   for(let i=0;i<lead;i++)cells+='<div class="cell other"></div>';
   for(let i=0;i<dim;i++){const n=first+i,inf=dayInfo(m,n);
-    cells+=`<button class="cell" data-a="day" data-v="${inf.s}" aria-label="${esc(inf.label)}"><span class="dot ${inf.cl} ${n===m.T?'now':''}">${i+1}</span><span class="cm">${mark(inf)}${inf.d.sex?'<span class="heart">♥</span>':''}</span></button>`}
+    cells+=`<button class="cell${inf.s===kSel?' sel':''}" data-a="ksel" data-v="${inf.s}" aria-label="${esc(inf.label)}" aria-pressed="${inf.s===kSel}"><span class="dot ${inf.cl} ${n===m.T?'now':''}">${i+1}</span><span class="cm">${mark(inf)}${inf.d.sex?'<span class="heart">♥</span>':''}</span></button>`}
   return page(`<div class="mon"><button class="nav" data-a="mon" data-v="-1" aria-label="Vorheriger Monat">‹</button><h2>${fM.format(new Date(first*864e5))}</h2><button class="nav" data-a="mon" data-v="1" aria-label="Nächster Monat">›</button></div>
   <div class="grid">${cells}</div>
+  ${kSel?dayDetail(m,kSel):''}
   <ul class="legend">
    <li><span class="dot f-mittel"></span>Blutung</li><li><span class="dot pred"></span>Blutung erwartet</li>
    <li><span class="dot plan"></span>Testtag</li><li><span class="dot fertd"></span>Besonders fruchtbar</li>
@@ -1470,9 +1517,10 @@ function stopTimer(){tEnd=null;clearInterval(tI);tI=null;drawTimer();if(KEY&&!SH
 /* ---------- Klicks und Eingaben ---------- */
 const A={
   async lock(){await del('remember');remembered=false;await lock()},
-  tab(e){A.ovclose();tab=e.dataset.v;qdel=null;if(tab==='heute')bloomNext=true;window.scrollTo(0,0);renderApp()},
+  tab(e){A.ovclose();if(e.dataset.v==='kal'&&tab!=='kal')kSel=null;tab=e.dataset.v;qdel=null;if(tab==='heute')bloomNext=true;window.scrollTo(0,0);renderApp()},
   close(){if(SHEET&&SHEET.t==='test'){const b=TF&&TF.back;dropPreview();if(b){TF=null;openSheet({t:'day',date:b});return}}if(KEY&&SHEET&&SHEET.t==='day')persist();closeSheet()},
   day(e){openSheet({t:'day',date:e.dataset.v})},
+  ksel(e){kSel=e.dataset.v;renderApp();requestAnimationFrame(()=>{const el=$('.dd');if(el&&el.getBoundingClientRect().top>innerHeight*.55)el.scrollIntoView({behavior:'smooth',block:'nearest'})})},
   first(){openSheet({t:'first'})},
   mon(e){vm+=+e.dataset.v;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}renderApp()},
   flow(e){const d=dayOf(SHEET.date);d.flow=e.dataset.v;prune(SHEET.date);persist();renderSheet()},
