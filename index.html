@@ -321,6 +321,19 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .fertd{background:linear-gradient(140deg,#7A3FE0,#D27BEA);color:#fff;box-shadow:0 2px 12px rgba(122,63,224,.45)}
 .dot.plan{background:#F1EAFF;box-shadow:inset 0 0 0 1.5px #9D74EA}
 .dot.pred{background:#FFF0F4;box-shadow:inset 0 0 0 1.5px #EE8AA8}
+.dot.plan2{background:#E3D2FF;box-shadow:inset 0 0 0 2.5px #7A3FE0;font-weight:700}
+.cm .fpm{font-size:9px;color:#B5459A}
+.dot.fp{background-image:linear-gradient(135deg,rgba(201,168,247,.55),rgba(233,166,216,.55))}
+.dot.ovd{position:relative}.dot.ovd::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px dashed #7A3FE0}
+.legend .dot.ovd::after{inset:-3px}
+.dot.fertp{background:linear-gradient(135deg,#C9A8F7,#E9A6D8)}
+.twin{background:var(--card);border-radius:24px;padding:14px 16px 10px;margin:14px 0}
+.twin h3{font:italic 400 21px var(--serif);margin-bottom:6px}
+.twr{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.twr .dot{width:26px;height:26px;flex:none;margin-top:2px}
+.twr b{display:block;font-size:16px}.twr small{display:block;font-size:13.5px;color:var(--soft);line-height:1.35}
+.twr.now b{color:#7A3FE0}
+.twin .link{margin-top:4px}
 .now{outline:2.5px solid var(--ink);outline-offset:1.5px}
 .mks{height:14px;font-size:12px;line-height:14px;color:#D69A00}
 .mks.n{color:var(--soft)}
@@ -441,7 +454,9 @@ textarea{min-height:92px;resize:vertical}
  .qwarn,.lightchk.warn{background:#3F2F10;color:#FFE3A8}
  .lightchk.ok{color:#7FD3AE}
  .plb p.now{background:#33264A}
- .ddhint,.ddt.pos b{color:#C3A0FF}
+ .ddhint,.ddt.pos b,.twr.now b{color:#C3A0FF}
+ .dot.plan2{background:#3B2A60;box-shadow:inset 0 0 0 2.5px #B08CFF}
+ .dot.ovd::after{border-color:#B08CFF}
  .ddt img{background:#2A1F3B}
  .cmpr .cl .lt{color:#F2B26B}
  .ctrc{fill:#241A33;fill-opacity:.95}
@@ -575,7 +590,8 @@ function model(){
   const pred=new Set();
   if(nextStart!=null&&nextStart>T)for(let i=0;i<(avgBleed||5);i++)pred.add(nextStart+i);
   const cycleOf=n=>cycles.filter(c=>c.start<=n&&(c.end==null||c.end>=n)).pop()||null;
-  return {T,cycles,cur,L,avgLen,avgBleed,nextStart,planFrom,planEnd,fert,pred,tests,hcg,allTests,cycleOf,done};
+  const M={T,cycles,cur,L,avgLen,avgBleed,nextStart,planFrom,planEnd,fert,pred,tests,hcg,allTests,cycleOf,done};
+  M.plan=testPlan(M);return M;
 }
 function bestResult(ts){for(const r of ['positiv','negativ','ungueltig'])if(ts.some(t=>t.result===r))return r;return null}
 function dayInfo(m,n){
@@ -586,7 +602,8 @@ function dayInfo(m,n){
   else if(d.flow==='spot')cl='f-spot';
   else if(m.fert.has(n))cl='fertd';
   else if(m.pred.has(n))cl='pred';
-  else if(m.cur&&m.cur.pos==null&&n>=m.T&&n>=m.planFrom&&n<=m.planEnd)cl='plan';
+  else if(m.cur&&m.cur.pos==null&&n>=m.T&&n>=m.planFrom&&n<=Math.max(m.planEnd,(m.plan||{}).to2||0)){const pl=m.plan;cl=pl&&n===pl.ov?'plan2 ovd':pl&&n>=pl.from2&&n<=pl.to2?'plan2':'plan'}
+  if(m.cur&&m.cur.pos==null&&m.plan&&m.plan.ov!=null&&n>=m.T&&n>=m.plan.ov-5&&n<=m.plan.ov+1&&!d.flow)cl+=' fp';
   const lab=[f(n)];
   if(cd)lab.push('Zyklustag '+cd);
   if(d.flow)lab.push('Blutung: '+FLOW[d.flow]);
@@ -609,9 +626,22 @@ function testPlan(m){
   let from2=ovd!=null?c.start+ovd-5:c.start+9,to2=ovd!=null?c.start+ovd:c.start+19;
   from2=Math.max(from2,m.planFrom);if(m.nextStart!=null)to2=Math.min(to2,m.nextStart-1);
   if(to2<from2)to2=from2;
-  return {from1:m.planFrom,from2,to2,src,end:Math.max(m.planEnd,to2)};
+  return {from1:m.planFrom,from2,to2,src,end:Math.max(m.planEnd,to2),ov:ovd!=null?c.start+ovd-1:null};
 }
 const T1='zwischen 14 und 18 Uhr',T2A='11 bis 13 Uhr',T2B='18 bis 21 Uhr';
+function windowCard(m){
+  const c=m.cur,p=m.plan;if(!c||!p||c.pos!=null||m.T>p.end)return '';
+  const cd=n=>n-c.start+1,T=m.T,wd=n=>fW.format(new Date(n*864e5));
+  const st1=T>=p.from1?(T>=p.from2?'läuft':'läuft seit '+fs(p.from1)):'in '+(p.from1-T)+(p.from1-T===1?' Tag':' Tagen');
+  const now2=T>=p.from2&&T<=p.to2;
+  return `<section class="twin" aria-label="Dein Testfenster"><h3>Dein Testfenster</h3>
+   <div class="twr${T>=p.from1&&!now2?' now':''}"><span class="dot plan" aria-hidden="true"></span><span><b>Teststart: ${esc(wd(p.from1))}</b><small>Zyklustag ${cd(p.from1)} · ${esc(st1)} · 1× am Tag, ${T1}</small></span></div>
+   <div class="twr${now2?' now':''}"><span class="dot plan2" aria-hidden="true"></span><span><b>2× am Tag: ${esc(fs(p.from2))} bis ${esc(fs(p.to2))}</b><small>Zyklustag ${cd(p.from2)} bis ${cd(p.to2)} · gegen ${T2A} und ${T2B}${now2?' · jetzt':''}</small></span></div>
+   ${p.ov!=null?`<div class="twr${T>=p.ov-5&&T<=p.ov+1?' now':''}"><span class="dot fertp" aria-hidden="true"></span><span><b>Fruchtbare Tage: ${esc(fs(p.ov-5))} bis ${esc(fs(p.ov+1))}</b><small>Zyklustag ${cd(p.ov-5)} bis ${cd(p.ov+1)} (geschätzt) · die besten Tage für Sex sind die 2 bis 3 Tage vor dem Eisprung und der Eisprungtag</small></span></div>`:''}
+   ${p.ov!=null?`<div class="twr"><span class="dot plan2 ovd" aria-hidden="true"></span><span><b>Eisprung erwartet: ${esc(wd(p.ov))}</b><small>Zyklustag ${cd(p.ov)} · ${p.src==='pos'?'geschätzt aus deinen bisherigen positiven Tests':`geschätzt aus ${m.L} Tagen Zykluslänge`}. Ein positiver Test zeigt den Eisprung genauer an.</small></span></div>`
+   :`<div class="twr"><span class="dot plan2 ovd" aria-hidden="true"></span><span><b>Eisprung: noch nicht berechenbar</b><small>Sobald ein ganzer Zyklus eingetragen ist, schätze ich deinen Eisprung.</small></span></div>`}
+   <button class="link" data-a="tab" data-v="tests">Testplan mit allen Tipps ansehen</button></section>`;
+}
 function planCard(m){
   const p=testPlan(m);if(!p)return '';
   const cd=n=>n-m.cur.start+1,T=m.T,now2=T>=p.from2&&T<=p.to2;
@@ -1105,6 +1135,7 @@ function vHeute(m){
   ${st.preg?`<button class="btn full" style="margin-bottom:10px" data-a="newtest" data-v="${t}" data-k="hcg">Schwangerschaftstest eintragen</button>`:''}
   <div class="acts"><button class="btn ${st.preg?'line':''}" data-a="newtest" data-v="${t}">Ovulationstest eintragen</button><button class="btn line" data-a="day" data-v="${t}">Blutung eintragen</button></div>
   ${list.length?`<ul class="chips">${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${windowCard(m)}
   ${(()=>{const prev=m.cycles.filter(x=>x.end!=null).pop();return prev&&prev.end===c.start-1&&cd<=5?`<h3 class="cyc">Rückblick auf deinen letzten Zyklus</h3>${review(m,prev)}`:''})()}
   ${folicCard()}
   ${tipCard(m)}
@@ -1125,6 +1156,8 @@ function dayDetail(m,s){
   if(d.note)rows.push(['📝','Notiz',esc(d.note).replace(/\n/g,'<br>'),1]);
   const hints=[];
   if(m.fert.has(n))hints.push('Besonders fruchtbarer Tag');
+  else if(m.cur&&m.cur.pos==null&&m.plan&&m.plan.ov!=null&&n>=m.T&&n>=m.plan.ov-5&&n<=m.plan.ov+1)hints.push(n===m.plan.ov?'Eisprung erwartet (geschätzt)':'Fruchtbarer Tag (geschätzt)');
+  if(m.cur&&m.cur.pos==null&&m.plan&&n>=m.T&&n>=m.plan.from2&&n<=m.plan.to2)hints.push('2× testen');
   if(m.pred.has(n))hints.push('Blutung erwartet');
   if(fut&&m.cur&&m.cur.pos==null&&n>=m.planFrom&&n<=m.planEnd)hints.push('Testtag');
   const tl=ts.map(t=>`<button class="ddt${t.result==='positiv'?' pos':''}" data-a="edittest" data-v="${esc(t.id)}">
@@ -1153,7 +1186,8 @@ function vKal(m){
   ${kSel?dayDetail(m,kSel):''}
   <ul class="legend">
    <li><span class="dot f-mittel"></span>Blutung</li><li><span class="dot pred"></span>Blutung erwartet</li>
-   <li><span class="dot plan"></span>Testtag</li><li><span class="dot fertd"></span>Besonders fruchtbar</li>
+   <li><span class="dot plan"></span>Testtag (1×)</li><li><span class="dot plan2"></span>2× am Tag testen</li>
+   <li><span class="dot plan2 ovd"></span>Eisprung erwartet</li><li><span class="dot fertp"></span>Fruchtbar (geschätzt)</li><li><span class="dot fertd"></span>Besonders fruchtbar</li>
    <li><span class="mks">✦</span>Test positiv</li><li><span class="mks n">•</span>Test negativ</li>
   </ul>`,'Dein Kalender');
 }
