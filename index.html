@@ -1554,7 +1554,7 @@ const A={
   tab(e){A.ovclose();if(e.dataset.v==='kal'&&tab!=='kal')kSel=null;tab=e.dataset.v;qdel=null;if(tab==='heute')bloomNext=true;window.scrollTo(0,0);renderApp()},
   close(){if(SHEET&&SHEET.t==='test'){const b=TF&&TF.back;dropPreview();if(b){TF=null;openSheet({t:'day',date:b});return}}if(KEY&&SHEET&&SHEET.t==='day')persist();closeSheet()},
   day(e){openSheet({t:'day',date:e.dataset.v})},
-  ksel(e){kSel=e.dataset.v;renderApp();requestAnimationFrame(()=>{const el=$('.dd');if(el&&el.getBoundingClientRect().top>innerHeight*.55)el.scrollIntoView({behavior:'smooth',block:'nearest'})})},
+  ksel(e){kSel=e.dataset.v;renderApp();openSheet({t:'day',date:kSel})},
   first(){openSheet({t:'first'})},
   mon(e){vm+=+e.dataset.v;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}renderApp()},
   flow(e){const d=dayOf(SHEET.date);d.flow=e.dataset.v;prune(SHEET.date);persist();renderSheet()},
