@@ -1237,7 +1237,6 @@ function vKal(m){
     cells+=`<button class="cell${inf.s===kSel?' sel':''}" data-a="ksel" data-v="${inf.s}" aria-label="${esc(inf.label)}" aria-pressed="${inf.s===kSel}"><span class="dot ${inf.cl} ${n===m.T?'now':''}">${i+1}</span><span class="cm">${mark(inf)}${inf.d.sex?'<span class="heart">♥</span>':''}</span></button>`}
   return page(`<div class="mon"><button class="nav" data-a="mon" data-v="-1" aria-label="Vorheriger Monat">‹</button><h2>${fM.format(new Date(first*864e5))}</h2><button class="nav" data-a="mon" data-v="1" aria-label="Nächster Monat">›</button></div>
   <div class="grid">${cells}</div>
-  ${weekStrip(m)}
   ${kSel?dayDetail(m,kSel):''}
   <details class="lg" open><summary>Was bedeuten die Farben?</summary><div class="lgb">
    <div class="lgg"><h4>Periode</h4><ul>
