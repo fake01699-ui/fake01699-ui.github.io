@@ -298,6 +298,20 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .cell{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:56px;padding-top:2px}
 .cell.other{visibility:hidden}
 .cell.sel{background:rgba(122,63,224,.12);border-radius:14px;box-shadow:inset 0 0 0 2px rgba(122,63,224,.45)}
+.symadd{display:flex;gap:8px;margin-top:8px}.symadd input{flex:1;min-width:0}.symadd .btn{flex:none;min-height:46px;padding:0 14px;font-size:15px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--card);border-radius:22px;padding:10px 6px;margin:12px 0 0}
+.wkh{grid-column:1/-1;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--soft);padding:0 8px 4px}
+.wkd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:14px;min-height:92px}
+.wkd.sel{background:rgba(122,63,224,.12);box-shadow:inset 0 0 0 2px rgba(122,63,224,.4)}
+.wkd small{font-size:11.5px;color:var(--soft)}
+.wkd .dot{width:30px;height:30px;font-size:13px}
+.wki{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;font-size:12px;line-height:1.2;max-width:44px;min-height:15px}
+.wkn{font-size:10.5px;font-weight:700;color:#7A3FE0}
+.pat{background:var(--card);border-radius:22px;padding:6px 16px;margin-bottom:16px}
+.patr{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.patr:first-child{border-top:0}
+.patr .pi{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#F3E1F7;font-size:15px}
+.patr b{display:block;font-size:15.5px}.patr small{display:block;font-size:13.5px;color:var(--soft)}
+.patr .pc{margin-left:auto;flex:none;font-size:12.5px;color:var(--soft);text-align:right}
 .dd{background:var(--card);border-radius:26px;padding:16px 14px 14px;margin:14px 0}
 .ddh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px}
 .ddh h3{font:italic 400 22px var(--serif)}
@@ -479,6 +493,7 @@ textarea{min-height:92px;resize:vertical}
  .dot.ovd::after{border-color:#B08CFF}
  .ddt img{background:#2A1F3B}
  .dds{background:rgba(255,255,255,.05)}
+ .wkn{color:#C3A0FF}.patr .pi{background:rgba(255,255,255,.08)}
  .ddsi,.dds.bl .ddsi,.dds.sy .ddsi,.dds.te .ddsi,.dds.no .ddsi{background:rgba(255,255,255,.08)}
  .ddc i{background:rgba(255,255,255,.06)}
  .tg{background:rgba(195,160,255,.16);color:#D9C4FF}.tg.bleed{background:rgba(240,122,156,.18);color:#FFB3C8}.tg.fert{background:rgba(214,140,230,.18);color:#F0C2F5}
@@ -521,7 +536,11 @@ const f=n=>fD.format(new Date(n*864e5)), fs=n=>fS.format(new Date(n*864e5));
 const FLOW={spot:'Schmierblutung',leicht:'Leicht',mittel:'Mittel',stark:'Stark'};
 const RES={positiv:'Positiv',negativ:'Negativ',ungueltig:'Ungültig'};
 const MUCUS=['Trocken','Klebrig','Cremig','Wässrig','Spinnbar'];
-const SYM=['Krämpfe','Kopfschmerzen','Brustspannen','Müde','Übelkeit','Unterleib zieht','Gute Laune','Gereizt','Traurig','Lust'];
+const SYM_BODY=['Krämpfe','Unterleib zieht','Kopfschmerzen','Rückenschmerzen','Brustspannen','Blähbauch','Übelkeit','Pickel','Heißhunger','Müde','Schlecht geschlafen'];
+const SYM_MOOD=['Gute Laune','Gereizt','Traurig','Ängstlich','Stimmungsschwankungen','Lust'];
+const SYM=[...SYM_BODY,...SYM_MOOD];
+const SYM_IC={'Krämpfe':'⚡','Unterleib zieht':'⚡','Kopfschmerzen':'🤕','Rückenschmerzen':'🦴','Brustspannen':'💢','Blähbauch':'🎈','Übelkeit':'🤢','Pickel':'🔴','Heißhunger':'🍫','Müde':'😴','Schlecht geschlafen':'😴','Gute Laune':'😊','Gereizt':'😤','Traurig':'😢','Ängstlich':'😟','Stimmungsschwankungen':'🎢','Lust':'♥'};
+const customSym=()=>S.customSym||(S.customSym=[]);
 const ITER=600000;
 
 /* ---------- Speicher: alles liegt nur in diesem Browser ---------- */
@@ -553,7 +572,7 @@ async function enc(k,bytes){const iv=rnd(12);return {iv,ct:new Uint8Array(await 
 const dec=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.iv},k,b.ct);
 
 /* ---------- Sitzung ---------- */
-let bloomNext=true,settingsOpen=false,remembered=false,qdel=null,kSel=null;
+let bloomNext=true,settingsOpen=false,remembered=false,qdel=null,kSel=null,symEdit=false;
 let KEY=null,S=null,tab='heute',vy,vm,SHEET=null,TF=null,photoCache=new Map(),saveChain=Promise.resolve(),saveT=null,bk=null;
 const blank=()=>({v:1,settings:{cycleLen:null},days:{},tests:[],lastBackup:null});
 function persist(){
@@ -1167,6 +1186,17 @@ function vHeute(m){
 }
 const timerFab=()=>tEnd||isMan()||!['heute','tests'].includes(tab)?'':`<button class="tfab" data-a="timer" aria-label="5-Minuten-Ablese-Timer starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l-1.5 1.5"/></svg>Timer</button>`;
 const timerBtn=()=>`<button class="timerb" data-a="timer" ${tEnd?'disabled':''}><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l-1.5 1.5"/></svg></span><span><b>Ablese-Timer</b><small>${tEnd?'Läuft gerade, oben siehst du die Zeit':'Streifen eingetaucht? 5 Minuten bis zum Ablesen'}</small></span><span class="go">${tEnd?'läuft':'Start'}</span></button>`;
+/* Letzte 7 Tage mit Symbolen */
+function weekStrip(m){
+  const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];let h='';
+  for(let n=m.T-6;n<=m.T;n++){const inf=dayInfo(m,n),d=inf.d,sy=d.symptoms||[],ic=[];
+    if(d.flow)ic.push(d.flow==='spot'?'🩸':'🩸');if(d.mucus)ic.push('💧');
+    sy.slice(0,2).forEach(x=>ic.push(SYM_IC[x]||'•'));if(d.sex)ic.push('♥');
+    const r=bestResult(m.allTests.filter(t=>t.n===n));if(r)ic.push(r==='positiv'?'✦':'🧪');
+    const more=sy.length>2?`<span class="wkn">+${sy.length-2}</span>`:'';
+    h+=`<button class="wkd${inf.s===kSel?' sel':''}" data-a="ksel" data-v="${inf.s}" aria-label="${esc(inf.label)}${sy.length?', '+esc(sy.join(', ')):''}"><small>${n===m.T?'Heute':WD[new Date(inf.s+'T12:00').getDay()]}</small><span class="dot ${inf.cl}">${new Date(inf.s+'T12:00').getDate()}</span><span class="wki" aria-hidden="true">${ic.slice(0,4).map(x=>`<span>${x}</span>`).join('')}</span>${more}</button>`}
+  return `<div class="wk" aria-label="Die letzten 7 Tage"><span class="wkh">Letzte 7 Tage</span>${h}</div>`;
+}
 /* Tagesübersicht unter dem Kalender */
 function dayDetail(m,s){
   const n=num(s),d=S.days[s]||{},c=m.cycleOf(n),fut=n>m.T,ts=m.allTests.filter(t=>t.n===n).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
@@ -1207,6 +1237,7 @@ function vKal(m){
     cells+=`<button class="cell${inf.s===kSel?' sel':''}" data-a="ksel" data-v="${inf.s}" aria-label="${esc(inf.label)}" aria-pressed="${inf.s===kSel}"><span class="dot ${inf.cl} ${n===m.T?'now':''}">${i+1}</span><span class="cm">${mark(inf)}${inf.d.sex?'<span class="heart">♥</span>':''}</span></button>`}
   return page(`<div class="mon"><button class="nav" data-a="mon" data-v="-1" aria-label="Vorheriger Monat">‹</button><h2>${fM.format(new Date(first*864e5))}</h2><button class="nav" data-a="mon" data-v="1" aria-label="Nächster Monat">›</button></div>
   <div class="grid">${cells}</div>
+  ${weekStrip(m)}
   ${kSel?dayDetail(m,kSel):''}
   <details class="lg" open><summary>Was bedeuten die Farben?</summary><div class="lgb">
    <div class="lgg"><h4>Periode</h4><ul>
@@ -1292,6 +1323,24 @@ function cycleGrid(m){
    ${days.map(d=>`<span class="zvd">Tag ${d}</span>${cs.map(o=>cell(o,d)).join('')}`).join('')}
   </div><p class="muted small" style="margin:-4px 2px 16px">So siehst du, ob dein Anstieg jedes Mal um denselben Zyklustag kommt.</p>`;
 }
+/* Wiederkehrende Symptome: an welchen Zyklustagen oder wie viele Tage vor der Periode */
+function symPatterns(m){
+  const occ={};
+  for(const [k,d] of Object.entries(S.days)){const n=num(k),c=m.cycleOf(n);if(!c||!(d.symptoms||[]).length)continue;
+    for(const x of d.symptoms)(occ[x]||(occ[x]=[])).push({cd:n-c.start+1,bp:c.end!=null?c.end+1-n:null,cs:c.start})}
+  const q=(a,p)=>{const s=a.slice().sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.max(0,Math.round((s.length-1)*p)))]};
+  const rows=[];
+  for(const [x,o] of Object.entries(occ)){
+    const cyc=new Set(o.map(e=>e.cs)).size;if(o.length<3||cyc<2)continue;
+    const cds=o.map(e=>e.cd),a1=q(cds,.2),b1=q(cds,.8);
+    const bps=o.filter(e=>e.bp!=null).map(e=>e.bp);let txt=a1===b1?`meist an Zyklustag ${a1}`:`meist an Zyklustag ${a1} bis ${b1}`;
+    if(bps.length>=3){const a2=q(bps,.2),b2=q(bps,.8);if((b2-a2<b1-a1||(b2-a2<=b1-a1&&a1>14))&&b2<=10)txt=a2===b2?`meist ${a2} ${a2===1?'Tag':'Tage'} vor der Periode`:`meist ${a2} bis ${b2} Tage vor der Periode`}
+    rows.push({x,n:o.length,cyc,txt})}
+  rows.sort((a,b)=>b.n-a.n);
+  const head='<h3 class="cyc">Deine Muster</h3>';
+  if(!rows.length)return Object.keys(occ).length?head+'<p class="muted small" style="margin-bottom:16px">Sobald du Symptome in mindestens zwei Zyklen eingetragen hast, siehst du hier, an welchen Tagen sie bei dir meist auftauchen.</p>':'';
+  return head+`<div class="pat">${rows.slice(0,8).map(r=>`<div class="patr"><span class="pi" aria-hidden="true">${SYM_IC[r.x]||'•'}</span><span><b>${esc(r.x)}</b><small>${esc(r.txt)}</small></span><span class="pc">${r.n}× in<br>${r.cyc} Zyklen</span></div>`).join('')}</div>`;
+}
 function vVerlauf(m){
   const cs=m.cycles.slice().reverse();
   const posDays=m.cycles.filter(c=>c.pos!=null).map(c=>c.pos-c.start+1);
@@ -1299,6 +1348,7 @@ function vVerlauf(m){
   let body=m.done.length?`<p class="summary">Dein Zyklus dauert meist ${m.avgLen} Tage${m.avgBleed?`, deine Blutung etwa ${m.avgBleed}`:''}.${avgPos?` Dein Test wird meist um Tag ${avgPos} positiv.`:''}</p>`:`<p class="summary">Mit jedem Zyklus wächst hier eine neue Blüte.</p>`;
   body+='<div class="minis">'+cs.map(c=>{const l=c.len??(m.T-c.start+1);return `<div class="mini">${flower(m,c,Math.max(l,1),{mini:true})}<b>${l} ${l===1?'Tag':'Tage'}</b>${fs(c.start)}${c.end!=null?' bis '+fs(c.end):', läuft gerade'}</div>`}).join('')+'</div>';
 
+  body+=symPatterns(m);
   body+=cycleGrid(m);
   const revs=m.cycles.filter(c=>c.end!=null).slice(-3).reverse();
   if(revs.length)body+=`<h3 class="cyc">Rückblick</h3>`+revs.map(c=>review(m,c)).join('');
@@ -1341,7 +1391,13 @@ function shDay({date}){
    ${ts.map(t=>`<button class="dtest" data-a="edittest" data-v="${esc(t.id)}">${strip(t.result)}<span>${t.type==='hcg'?'Schwangerschaftstest ':'Ovulationstest '}${RES[t.result].toLowerCase()}${t.time?', '+esc(t.time)+' Uhr':''}${t.photo?', mit Foto':''}</span></button>`).join('')}
    <button class="btn line full" style="margin-top:6px" data-a="newtest" data-v="${date}">Test hinzufügen</button></div>
   <div class="f"><span class="lab">Zervixschleim</span>${seg(MUCUS.map(x=>[x,x]),d.mucus||'','mucus')}</div>
-  <div class="f"><span class="lab">Beschwerden und Stimmung</span><div class="seg">${SYM.map(x=>`<button type="button" data-a="sym" data-v="${esc(x)}" aria-pressed="${(d.symptoms||[]).includes(x)}">${esc(x)}</button>`).join('')}</div></div>
+  ${(()=>{const has=x=>(d.symptoms||[]).includes(x),chip=(x,rm)=>`<button type="button" data-a="${rm?'symdel':'sym'}" data-v="${esc(x)}" aria-pressed="${has(x)}"${rm?` aria-label="${esc(x)} aus deinen eigenen Symptomen entfernen"`:''}>${esc(x)}${rm?' ✕':''}</button>`;
+    const cs=customSym(),old=(d.symptoms||[]).filter(x=>!SYM.includes(x)&&!cs.includes(x));
+    return `<div class="f"><span class="lab">Körper</span><div class="seg">${SYM_BODY.map(x=>chip(x)).join('')}</div></div>
+  <div class="f"><span class="lab">Stimmung</span><div class="seg">${SYM_MOOD.map(x=>chip(x)).join('')}</div></div>
+  <div class="f"><span class="lab">Eigene Symptome</span>${cs.length||old.length?`<div class="seg">${[...cs,...old].map(x=>chip(x,symEdit&&cs.includes(x))).join('')}</div>`:'<p class="small muted" style="margin-bottom:6px">Fehlt dir etwas? Leg hier eigene Symptome an.</p>'}
+   <div class="symadd"><input type="text" id="symnew" maxlength="30" placeholder="z. B. Wassereinlagerung" aria-label="Eigenes Symptom"><button type="button" class="btn line" data-a="symadd">Hinzufügen</button></div>
+   ${cs.length?`<button type="button" class="link" data-a="symedit">${symEdit?'Fertig mit Entfernen':'Eigene Symptome entfernen'}</button>`:''}</div>`})()}
   <div class="f"><span class="lab">Sex</span>${seg([['','Nein'],['1','Ja']],d.sex?'1':'','sex')}</div>
   <div class="f"><span class="lab">Folsäure genommen</span>${seg([['','Nein'],['1','Ja']],d.folic?'1':'','folicset')}</div>
   <label class="f"><span>Basaltemperatur in °C</span><input type="number" inputmode="decimal" step="0.01" min="34" max="42" data-i="temp" value="${esc(d.temp||'')}"></label>
@@ -1597,6 +1653,11 @@ const A={
   flow(e){const d=dayOf(SHEET.date);d.flow=e.dataset.v;prune(SHEET.date);persist();renderSheet()},
   mucus(e){const d=dayOf(SHEET.date);d.mucus=d.mucus===e.dataset.v?'':e.dataset.v;prune(SHEET.date);persist();renderSheet()},
   sex(e){const d=dayOf(SHEET.date);d.sex=e.dataset.v==='1';prune(SHEET.date);persist();renderSheet()},
+  symadd(){const el=$('#symnew'),v=(el&&el.value||'').trim().replace(/\s+/g,' ');if(!v)return;
+    const cs=customSym();if(!SYM.includes(v)&&!cs.includes(v))cs.push(v);
+    const d=dayOf(SHEET.date),a=d.symptoms||(d.symptoms=[]);if(!a.includes(v))a.push(v);persist();renderSheet()},
+  symedit(){symEdit=!symEdit;renderSheet()},
+  symdel(e){const v=e.dataset.v;S.customSym=customSym().filter(x=>x!==v);persist();renderSheet()},
   sym(e){const d=dayOf(SHEET.date),v=e.dataset.v,a=d.symptoms||(d.symptoms=[]),i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);prune(SHEET.date);persist();renderSheet()},
   newtest(e){const back=SHEET&&SHEET.t==='day'?SHEET.date:null;TF={id:null,date:e.dataset.v,time:nowTime(),result:null,photo:null,note:'',back,type:e.dataset.k==='hcg'?'hcg':'lh'};openSheet({t:'test'})},
   tkind(e){TF.type=e.dataset.v;if(TF.type==='hcg'&&TF.result==='ungueltig')TF.result=null;TF.mstep=0;renderSheet()},
@@ -1669,7 +1730,7 @@ document.addEventListener('click',e=>{
   const fn=A[el.dataset.a];if(fn)Promise.resolve(fn(el)).catch(err=>{console.error(err);alert('Das hat nicht geklappt. Bitte versuch es noch einmal.')});
 });
 document.addEventListener('toggle',e=>{if(e.target.id==='set')settingsOpen=e.target.open},true);
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('p')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}if(e.key==='Escape'){if($('.light'))$('.light').remove();else if($('.ovl'))A.ovclose();else if(SHEET)A.close()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='symnew'){e.preventDefault();A.symadd();return}if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('p')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}if(e.key==='Escape'){if($('.light'))$('.light').remove();else if($('.ovl'))A.ovclose();else if(SHEET)A.close()}});
 window.addEventListener('focus',()=>setTimeout(()=>pickerUntil=0,1500));
 document.addEventListener('input',e=>{
   const i=e.target.dataset.i;if(!i)return;const v=e.target.value;
