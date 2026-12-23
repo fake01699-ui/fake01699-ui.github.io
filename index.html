@@ -298,21 +298,41 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .cell{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:56px;padding-top:2px}
 .cell.other{visibility:hidden}
 .cell.sel{background:rgba(122,63,224,.12);border-radius:14px;box-shadow:inset 0 0 0 2px rgba(122,63,224,.45)}
-.dd{background:var(--card);border-radius:24px;padding:14px 16px 8px;margin:12px 0}
-.ddh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
-.ddh h3{font:italic 400 21px var(--serif)}
-.ddh .btn{min-height:42px;padding:0 16px;font-size:15px;flex:none}
-.ddhint{font-size:13.5px;font-weight:600;color:#7A3FE0;margin-bottom:6px}
-.ddr{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
-.ddi{width:24px;text-align:center;font-size:17px;flex:none}
-.ddr>span:last-child{flex:1;min-width:0;font-size:15.5px}
-.ddr small{display:block;font-size:12.5px;color:var(--soft);margin-bottom:1px}
-.ddc{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.ddc i{font-style:normal;font-size:13.5px;background:rgba(122,63,224,.1);border-radius:12px;padding:3px 10px}
-.ddt{display:block;width:100%;text-align:left;margin-top:4px}
-.ddtl{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ddtl small{display:inline;margin:0}
+.dd{background:var(--card);border-radius:26px;padding:16px 14px 14px;margin:14px 0}
+.ddh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px}
+.ddh h3{font:italic 400 22px var(--serif)}
+.ddcd{flex:none;font-size:13px;font-weight:600;color:var(--soft)}
+.ddtags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 4px 2px}
+.tg{font-size:12.5px;font-weight:600;border-radius:10px;padding:3px 9px;background:rgba(122,63,224,.1);color:#5E2FB8}
+.tg.bleed{background:#FDE6EC;color:#B02A55}.tg.fert{background:#F3E1F7;color:#8A2E8C}.tg.today{background:var(--accent);color:#fff}
+.ddl{display:grid;gap:8px;margin-top:12px}
+.dds{display:flex;gap:12px;background:rgba(255,255,255,.6);border-radius:18px;padding:10px 12px}
+.ddsi{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:17px;background:#F3ECF7}
+.dds.bl .ddsi{background:#FDE6EC}.dds.sy .ddsi{background:#F3E1F7}.dds.te .ddsi{background:#E6F4EE}.dds.no .ddsi{background:#FFF3D9}
+.ddsb{flex:1;min-width:0}
+.ddsb h4{font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--soft);margin:2px 0 5px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;padding:2px 0}.kv span{color:var(--soft)}
+.ddc{display:flex;flex-wrap:wrap;gap:6px}.ddc i{font-style:normal;font-size:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:4px 10px}
+.ddn{font-size:15px;line-height:1.4}
+.ddt{display:block;width:100%;text-align:left;margin-top:2px;padding:4px 0}
+.ddt+.ddt{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ddtl{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:15px}.ddtl small{color:var(--soft);font-size:13px;flex:none}
 .ddt.pos b{color:#7A3FE0}
-.ddt img{display:block;width:100%;aspect-ratio:22/7;object-fit:contain;border-radius:8px;background:#EFE7F3;margin-top:5px}
+.ddt img{display:block;width:100%;aspect-ratio:22/7;object-fit:contain;border-radius:8px;background:#EFE7F3;margin-top:6px}
 .ddt img.cut{object-fit:cover;background:#fff}
+.dde{margin:12px 4px 2px;font-size:15px;color:var(--soft)}
+.dda{display:flex;gap:8px;margin-top:14px}.dda .btn{flex:1;min-height:50px;font-size:15.5px;padding:0 12px}.dda .btn.line{flex:0 0 auto}
+.lg{background:var(--card);border-radius:22px;margin:14px 0 6px}
+.lg summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:600;font-size:16px}
+.lg summary::-webkit-details-marker{display:none}
+.lg summary::after{content:'+';font-size:22px;color:var(--soft)}.lg[open] summary::after{content:'–'}
+.lgb{padding:0 18px 14px;display:grid;gap:12px}
+.lgg h4{font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.lgg ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lgg li{display:flex;align-items:center;gap:12px;font-size:15px}
+.lgg .dot{width:22px;height:22px;flex:none}.lgg .dot.ovd::after{inset:-3px}
+.lgg .sym{width:22px;flex:none;text-align:center;font-size:16px}
+.lgg small{color:var(--soft);font-size:13px;margin-left:auto;text-align:right}
 .dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-variant-numeric:tabular-nums}
 .f-leicht{background:linear-gradient(#FBC1CF,#F08CA8)}
 .f-mittel{background:linear-gradient(#F57C9B,#D93A68);color:#fff}
@@ -458,6 +478,10 @@ textarea{min-height:92px;resize:vertical}
  .dot.plan2{background:#3B2A60;box-shadow:inset 0 0 0 2.5px #B08CFF}
  .dot.ovd::after{border-color:#B08CFF}
  .ddt img{background:#2A1F3B}
+ .dds{background:rgba(255,255,255,.05)}
+ .ddsi,.dds.bl .ddsi,.dds.sy .ddsi,.dds.te .ddsi,.dds.no .ddsi{background:rgba(255,255,255,.08)}
+ .ddc i{background:rgba(255,255,255,.06)}
+ .tg{background:rgba(195,160,255,.16);color:#D9C4FF}.tg.bleed{background:rgba(240,122,156,.18);color:#FFB3C8}.tg.fert{background:rgba(214,140,230,.18);color:#F0C2F5}
  .cmpr .cl .lt{color:#F2B26B}
  .ctrc{fill:#241A33;fill-opacity:.95}
  .res button{background:#2B2040}
@@ -1145,31 +1169,31 @@ const timerFab=()=>tEnd||isMan()||!['heute','tests'].includes(tab)?'':`<button c
 const timerBtn=()=>`<button class="timerb" data-a="timer" ${tEnd?'disabled':''}><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l-1.5 1.5"/></svg></span><span><b>Ablese-Timer</b><small>${tEnd?'Läuft gerade, oben siehst du die Zeit':'Streifen eingetaucht? 5 Minuten bis zum Ablesen'}</small></span><span class="go">${tEnd?'läuft':'Start'}</span></button>`;
 /* Tagesübersicht unter dem Kalender */
 function dayDetail(m,s){
-  const n=num(s),d=S.days[s]||{},c=m.cycleOf(n),ts=m.allTests.filter(t=>t.n===n).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-  const rows=[],fut=n>m.T;
-  if(d.flow)rows.push(['🩸','Blutung',FLOW[d.flow]]);
-  if(d.mucus)rows.push(['💧','Zervixschleim / Ausfluss',d.mucus]);
-  if((d.symptoms||[]).length)rows.push(['🌡️','Beschwerden und Stimmung',`<span class="ddc">${d.symptoms.map(x=>`<i>${esc(x)}</i>`).join('')}</span>`,1]);
-  if(d.sex)rows.push(['♥','Sex','Ja']);
-  if(d.folic)rows.push(['💊','Folsäure','Genommen']);
-  if(d.temp)rows.push(['🌡','Basaltemperatur',String(d.temp).replace('.',',')+' °C']);
-  if(d.note)rows.push(['📝','Notiz',esc(d.note).replace(/\n/g,'<br>'),1]);
-  const hints=[];
-  if(m.fert.has(n))hints.push('Besonders fruchtbarer Tag');
-  else if(m.cur&&m.cur.pos==null&&m.plan&&m.plan.ov!=null&&n>=m.T&&n>=m.plan.ov-5&&n<=m.plan.ov+1)hints.push(n===m.plan.ov?'Eisprung erwartet (geschätzt)':'Fruchtbarer Tag (geschätzt)');
-  if(m.cur&&m.cur.pos==null&&m.plan&&n>=m.T&&n>=m.plan.from2&&n<=m.plan.to2)hints.push('2× testen');
-  if(m.pred.has(n))hints.push('Blutung erwartet');
-  if(fut&&m.cur&&m.cur.pos==null&&n>=m.planFrom&&n<=m.planEnd)hints.push('Testtag');
-  const tl=ts.map(t=>`<button class="ddt${t.result==='positiv'?' pos':''}" data-a="edittest" data-v="${esc(t.id)}">
-     <span class="ddtl"><b>${t.type==='hcg'?'Schwangerschaftstest':'Ovulationstest'}: ${esc(RES[t.result])}${t.result==='positiv'?' ✦':''}</b><small>${t.time?esc(t.time)+' Uhr':''}</small></span>
-     ${t.photo?photoImg(t,'Teststreifen vom '+fs(n)):''}</button>`).join('');
-  const empty=!rows.length&&!ts.length;
-  return `<section class="dd" aria-live="polite"><div class="ddh"><div><h3>${esc(fW.format(new Date(n*864e5)))}</h3>${c&&n>=c.start?`<span class="muted small">Zyklustag ${n-c.start+1}</span>`:''}</div>
-    ${fut?'':`<button class="btn line" data-a="day" data-v="${s}">${empty?'Eintragen':'Bearbeiten'}</button>`}</div>
-    ${hints.length?`<p class="ddhint">${hints.map(esc).join(' · ')}</p>`:''}
-    ${rows.map(([ic,l,v,raw])=>`<div class="ddr"><span class="ddi" aria-hidden="true">${ic}</span><span><small>${l}</small>${raw?v:esc(v)}</span></div>`).join('')}
-    ${tl?`<div class="ddr"><span class="ddi" aria-hidden="true">🧪</span><span><small>Tests</small>${tl}</span></div>`:''}
-    ${empty?`<p class="muted small" style="margin:6px 0 2px">${fut?'Dieser Tag liegt in der Zukunft.':'Für diesen Tag ist nichts eingetragen.'}</p>`:''}
+  const n=num(s),d=S.days[s]||{},c=m.cycleOf(n),fut=n>m.T,ts=m.allTests.filter(t=>t.n===n).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const tags=[];
+  if(n===m.T)tags.push(['today','Heute']);
+  if(m.fert.has(n))tags.push(['fert','Besonders fruchtbar']);
+  else if(m.cur&&m.cur.pos==null&&m.plan&&m.plan.ov!=null&&n>=m.T&&n>=m.plan.ov-5&&n<=m.plan.ov+1)tags.push(['fert',n===m.plan.ov?'Eisprung erwartet':'Fruchtbar (geschätzt)']);
+  if(m.cur&&m.cur.pos==null&&m.plan&&n>=m.T&&n>=m.plan.from2&&n<=m.plan.to2)tags.push(['test','2× testen']);
+  else if(m.cur&&m.cur.pos==null&&m.plan&&n>=m.T&&n>=m.plan.from1&&n<=m.plan.end)tags.push(['test','Testtag']);
+  if(m.pred.has(n))tags.push(['bleed','Blutung erwartet']);
+  const sec=(cls,ic,title,body)=>`<div class="dds ${cls}"><span class="ddsi" aria-hidden="true">${ic}</span><div class="ddsb"><h4>${title}</h4>${body}</div></div>`;
+  const kv=(k,v)=>`<p class="kv"><span>${k}</span><b>${esc(v)}</b></p>`;
+  const parts=[];
+  if(d.flow||d.mucus)parts.push(sec('bl','🩸','Blutung und Ausfluss',(d.flow?kv('Blutung',FLOW[d.flow]):'')+(d.mucus?kv('Zervixschleim',d.mucus):'')));
+  if((d.symptoms||[]).length)parts.push(sec('sy','🌸','Körper und Stimmung',`<div class="ddc">${d.symptoms.map(x=>`<i>${esc(x)}</i>`).join('')}</div>`));
+  const more=[];if(d.sex)more.push('♥ Sex');if(d.folic)more.push('💊 Folsäure genommen');if(d.temp)more.push('🌡 '+String(d.temp).replace('.',',')+' °C');
+  if(more.length)parts.push(sec('mo','✨','Weiteres',`<div class="ddc">${more.map(x=>`<i>${esc(x)}</i>`).join('')}</div>`));
+  if(ts.length)parts.push(sec('te','🧪','Tests',ts.map(t=>`<button class="ddt${t.result==='positiv'?' pos':''}" data-a="edittest" data-v="${esc(t.id)}">
+     <span class="ddtl"><b>${t.type==='hcg'?'Schwangerschaftstest':'Ovulationstest'}: ${esc(RES[t.result])}${t.result==='positiv'?' ✦':''}</b><small>${t.time?esc(t.time)+' Uhr':''} ›</small></span>
+     ${t.photo?photoImg(t,'Teststreifen vom '+fs(n)):''}</button>`).join('')));
+  if(d.note)parts.push(sec('no','📝','Notiz',`<p class="ddn">${esc(d.note).replace(/\n/g,'<br>')}</p>`));
+  const empty=!parts.length;
+  return `<section class="dd" aria-live="polite">
+   <div class="ddh"><h3>${esc(fW.format(new Date(n*864e5)))}</h3>${c&&n>=c.start?`<span class="ddcd">Zyklustag ${n-c.start+1}</span>`:''}</div>
+   ${tags.length?`<div class="ddtags">${tags.map(([k,l])=>`<span class="tg ${k}">${esc(l)}</span>`).join('')}</div>`:''}
+   ${empty?`<p class="dde">${fut?'Dieser Tag liegt in der Zukunft. Eintragen kannst du ihn, wenn es so weit ist.':'Für diesen Tag ist noch nichts eingetragen.'}</p>`:`<div class="ddl">${parts.join('')}</div>`}
+   ${fut?'':`<div class="dda"><button class="btn" data-a="day" data-v="${s}">${empty?'＋ Eintragen':'✎ Bearbeiten'}</button><button class="btn line" data-a="newtest" data-v="${s}">＋ Test</button></div>`}
   </section>`;
 }
 function vKal(m){
@@ -1184,12 +1208,25 @@ function vKal(m){
   return page(`<div class="mon"><button class="nav" data-a="mon" data-v="-1" aria-label="Vorheriger Monat">‹</button><h2>${fM.format(new Date(first*864e5))}</h2><button class="nav" data-a="mon" data-v="1" aria-label="Nächster Monat">›</button></div>
   <div class="grid">${cells}</div>
   ${kSel?dayDetail(m,kSel):''}
-  <ul class="legend">
-   <li><span class="dot f-mittel"></span>Blutung</li><li><span class="dot pred"></span>Blutung erwartet</li>
-   <li><span class="dot plan"></span>Testtag (1×)</li><li><span class="dot plan2"></span>2× am Tag testen</li>
-   <li><span class="dot plan2 ovd"></span>Eisprung erwartet</li><li><span class="dot fertp"></span>Fruchtbar (geschätzt)</li><li><span class="dot fertd"></span>Besonders fruchtbar</li>
-   <li><span class="mks">✦</span>Test positiv</li><li><span class="mks n">•</span>Test negativ</li>
-  </ul>`,'Dein Kalender');
+  <details class="lg" open><summary>Was bedeuten die Farben?</summary><div class="lgb">
+   <div class="lgg"><h4>Periode</h4><ul>
+    <li><span class="dot f-mittel"></span>Blutung</li>
+    <li><span class="dot f-spot"></span>Schmierblutung</li>
+    <li><span class="dot pred"></span>Blutung erwartet</li></ul></div>
+   <div class="lgg"><h4>Fruchtbarkeit</h4><ul>
+    <li><span class="dot fertp"></span>Fruchtbar<small>geschätzt</small></li>
+    <li><span class="dot plan2 ovd"></span>Eisprung erwartet<small>geschätzt</small></li>
+    <li><span class="dot fertd"></span>Besonders fruchtbar<small>nach positivem Test</small></li></ul></div>
+   <div class="lgg"><h4>Ovulationstests</h4><ul>
+    <li><span class="dot plan"></span>1× am Tag testen</li>
+    <li><span class="dot plan2"></span>2× am Tag testen</li>
+    <li><span class="sym mks">✦</span>Test positiv</li>
+    <li><span class="sym mks n">•</span>Test negativ</li></ul></div>
+   <div class="lgg"><h4>Sonstiges</h4><ul>
+    <li><span class="sym heart">♥</span>Sex</li>
+    <li><span class="sym mks h">✚</span>Schwangerschaftstest positiv</li>
+    <li><span class="dot now" style="font-size:11px">1</span>Heute</li></ul></div>
+  </div></details>`,'Dein Kalender');
 }
 function vTests(m){
   const all=m.allTests.slice().sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
@@ -1554,7 +1591,7 @@ const A={
   tab(e){A.ovclose();if(e.dataset.v==='kal'&&tab!=='kal')kSel=null;tab=e.dataset.v;qdel=null;if(tab==='heute')bloomNext=true;window.scrollTo(0,0);renderApp()},
   close(){if(SHEET&&SHEET.t==='test'){const b=TF&&TF.back;dropPreview();if(b){TF=null;openSheet({t:'day',date:b});return}}if(KEY&&SHEET&&SHEET.t==='day')persist();closeSheet()},
   day(e){openSheet({t:'day',date:e.dataset.v})},
-  ksel(e){kSel=e.dataset.v;renderApp();openSheet({t:'day',date:kSel})},
+  ksel(e){kSel=e.dataset.v;renderApp();requestAnimationFrame(()=>{const el=$('.dd');if(el&&el.getBoundingClientRect().top>innerHeight*.6)el.scrollIntoView({behavior:'smooth',block:'start'})})},
   first(){openSheet({t:'first'})},
   mon(e){vm+=+e.dataset.v;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}renderApp()},
   flow(e){const d=dayOf(SHEET.date);d.flow=e.dataset.v;prune(SHEET.date);persist();renderSheet()},
