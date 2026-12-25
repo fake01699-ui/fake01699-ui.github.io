@@ -73,6 +73,39 @@ button{cursor:pointer;background:none;border:0;padding:0}
 /* Blüte */
 .hero{text-align:center;margin-bottom:18px}
 .bloomwrap{max-width:360px;margin:0 auto}
+.hsw{display:inline-flex;background:var(--card);border-radius:20px;padding:4px;margin:0 auto 6px;gap:2px}
+.hsw button{min-height:36px;padding:0 14px;border-radius:16px;font-size:14px;font-weight:600;color:var(--soft)}
+.hsw button[aria-pressed=true]{background:var(--accent);color:#fff}
+.batw{position:relative;max-width:340px;margin:0 auto}
+.bat{display:block;width:230px;margin:0 auto;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 95%}
+.bat svg{display:block;width:100%;overflow:visible}
+.bbody{fill:rgba(255,255,255,.82);stroke:rgba(59,35,80,.14);stroke-width:3}
+.bcap{fill:rgba(255,255,255,.9);stroke:rgba(59,35,80,.14);stroke-width:3}
+.bsh{fill:rgba(59,35,80,.12);animation:shad 3.2s ease-in-out infinite;transform-origin:120px 248px}
+.bf1{stop-color:var(--accent)}.bf2{stop-color:var(--accent2)}
+.ph-bleed .bf1{stop-color:#D9466F}.ph-bleed .bf2{stop-color:#F59AB4}
+.ph-ov .bf1{stop-color:#7A3FE0}.ph-ov .bf2{stop-color:#C766E0}
+.ph-pms .bf1,.ph-late .bf1{stop-color:#E59A3C}.ph-pms .bf2,.ph-late .bf2{stop-color:#F6C66B}
+.bliq .w1{animation:wv 3.6s linear infinite}.bliq .w2{animation:wv 5.2s linear infinite reverse}
+.bpct{font:700 30px var(--sans,system-ui);fill:#fff;paint-order:stroke;stroke:rgba(59,35,80,.18);stroke-width:2}
+.blink{animation:blink 4.6s infinite;transform-origin:120px 108px}
+.spk path{fill:#F6C66B;animation:tw 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.spk path:nth-child(2){animation-delay:.6s}.spk path:nth-child(3){animation-delay:1.1s}
+.zz text{font:700 18px system-ui;fill:var(--soft);animation:zz 2.6s ease-in-out infinite}.zz text:nth-child(2){font-size:13px;animation-delay:1.2s}
+.bat.jump{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+.bbub{position:relative;margin:2px auto 8px;max-width:300px;background:var(--card);border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.4;box-shadow:0 6px 18px rgba(59,35,80,.08)}
+.bbub::before{content:'';position:absolute;top:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--card)}
+.bbub.pop{animation:pop .35s ease-out}
+.blab{font-size:15px;margin-bottom:2px}.blab b{font-weight:700}
+.bnote{font-size:12px;color:var(--soft);margin-bottom:4px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes shad{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.7}}
+@keyframes wv{from{transform:translateX(0)}to{transform:translateX(120px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes tw{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+@keyframes zz{0%{transform:translate(0,6px);opacity:0}30%{opacity:1}100%{transform:translate(8px,-14px);opacity:0}}
+@keyframes jump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-26px) scale(1.04,.96)}60%{transform:translateY(0) scale(1.06,.92)}100%{transform:translateY(0) scale(1)}}
+@keyframes pop{0%{transform:scale(.9);opacity:.3}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.bat,.bsh,.bliq path,.blink,.spk path,.zz text,.bat.jump,.bbub.pop{animation:none}}
 svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .p{stroke:rgba(255,255,255,.85);stroke-width:1.3;transform-origin:180px 180px;cursor:pointer;transition:opacity .15s}
 .p:active{opacity:.7}
@@ -493,7 +526,9 @@ textarea{min-height:92px;resize:vertical}
  .dot.ovd::after{border-color:#B08CFF}
  .ddt img{background:#2A1F3B}
  .dds{background:rgba(255,255,255,.05)}
- .wkn{color:#C3A0FF}.patr .pi{background:rgba(255,255,255,.08)}
+ .wkn{color:#C3A0FF}
+ .bbody,.bcap{fill:rgba(255,255,255,.9);stroke:rgba(255,255,255,.25)}
+ .bbub{box-shadow:none}.patr .pi{background:rgba(255,255,255,.08)}
  .ddsi,.dds.bl .ddsi,.dds.sy .ddsi,.dds.te .ddsi,.dds.no .ddsi{background:rgba(255,255,255,.08)}
  .ddc i{background:rgba(255,255,255,.06)}
  .tg{background:rgba(195,160,255,.16);color:#D9C4FF}.tg.bleed{background:rgba(240,122,156,.18);color:#FFB3C8}.tg.fert{background:rgba(214,140,230,.18);color:#F0C2F5}
@@ -1162,6 +1197,68 @@ function renderApp(){
   if(tab==='heute')bloomNext=false;
   window.scrollTo(0,scroll);
 }
+/* ---------- Energie-Akku ---------- */
+function energyOf(m,c,cd){
+  const L=m.L||28,ov=m.plan&&m.plan.ov!=null?m.plan.ov-c.start+1:L-14,lerp=(a,b,t)=>Math.round(a+(b-a)*Math.max(0,Math.min(1,t)));
+  let e,ph;
+  if(cd<=2){e=40;ph='bleed'}
+  else if(cd<=5){e=lerp(42,60,(cd-2)/3);ph='bleed'}
+  else if(cd<ov-1){e=lerp(62,88,(cd-6)/Math.max(1,ov-7));ph='fol'}
+  else if(cd<=ov+1){e=93;ph='ov'}
+  else if(cd<=L-4){e=lerp(84,60,(cd-ov-2)/Math.max(1,L-4-ov-2));ph='lut'}
+  else if(cd<=L){e=lerp(56,42,(cd-L+3)/3);ph='pms'}
+  else{e=44;ph='late'}
+  const sy=(S.days[todayS()]||{}).symptoms||[],adj=[];
+  let d=0;
+  if(sy.includes('Müde')){d-=10;adj.push('müde')}
+  if(sy.includes('Schlecht geschlafen')){d-=8;adj.push('schlecht geschlafen')}
+  if(sy.includes('Krämpfe')||sy.includes('Kopfschmerzen')){d-=5;adj.push('Schmerzen')}
+  if(sy.includes('Gute Laune')){d+=6;adj.push('gute Laune')}
+  return {e:Math.max(15,Math.min(98,e+Math.max(-18,d))),ph,adj};
+}
+const BAT_PH={
+  bleed:{n:'Periode',t:'Akku lädt langsam',tips:['Gönn dir Ruhe und Wärme. Eine Wärmflasche hilft vielen bei Krämpfen.','Sanfte Bewegung wie Spazierengehen reicht jetzt völlig.','Viel trinken und eisenreich essen, zum Beispiel Linsen oder Haferflocken.','Plan heute ruhig etwas weniger ein.']},
+  fol:{n:'Follikelphase',t:'Akku lädt auf',tips:['Deine Energie steigt. Gute Zeit für Neues und Sport mit mehr Power.','Östrogen steigt, viele fühlen sich jetzt fitter und kreativer.','Nutze den Schwung für Dinge, die du aufgeschoben hast.','Bald beginnt dein Testfenster.']},
+  ov:{n:'Eisprung-Phase',t:'Volle Power',tips:['Viele fühlen sich jetzt am energiegeladensten.','Deine fruchtbarsten Tage. Denk an deine Ovulationstests.','Achte auf klaren, dehnbaren Zervixschleim, er zeigt den Eisprung an.','Perfekte Zeit für Zweisamkeit. ♥']},
+  lut:{n:'Lutealphase',t:'Energie sparen',tips:['Progesteron steigt, du wirst vielleicht ruhiger. Das ist normal.','Regelmäßige Mahlzeiten helfen gegen Heißhunger.','Plan ruhig etwas mehr Pausen ein.','Yoga oder Schwimmen tun jetzt vielen gut.']},
+  pms:{n:'Vor der Periode',t:'Akku fast leer',tips:['Sei lieb zu dir, die Periode kommt bald.','Früh schlafen gehen lädt deinen Akku am besten.','Wenig Salz und Koffein können Spannungsgefühle lindern.','Ein warmes Bad oder ein Spaziergang hilft gegen Gereiztheit.']},
+  late:{n:'Periode überfällig',t:'Akku wartet',tips:['Deine Periode ist später als erwartet.','Ab dem Tag, an dem die Periode fällig war, ist ein Schwangerschaftstest aussagekräftig.','Stress, Reisen oder Krankheit können den Zyklus verschieben.']}
+};
+let batTip=0;
+function battery(m,c,cd){
+  const {e,ph,adj}=energyOf(m,c,cd),P=BAT_PH[ph],mood=e>=75?'hi':e>=48?'mid':'lo';
+  const top=58,bot=226,lvl=Math.round(bot-(bot-top)*e/100);
+  const wave=(y,a)=>`M-120 ${y} q30 ${-a} 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V260 H-120Z`;
+  const eyes=mood==='hi'?`<path class="be" d="M88 112 q12 -14 24 0 M128 112 q12 -14 24 0" fill="none" stroke="#3B2350" stroke-width="5" stroke-linecap="round"/>`
+    :mood==='lo'?`<g class="be"><path d="M88 110 q12 9 24 0 M128 110 q12 9 24 0" fill="none" stroke="#3B2350" stroke-width="5" stroke-linecap="round"/></g>`
+    :`<g class="be blink"><ellipse cx="100" cy="108" rx="9" ry="11" fill="#3B2350"/><ellipse cx="140" cy="108" rx="9" ry="11" fill="#3B2350"/><circle cx="103" cy="104" r="3.2" fill="#fff"/><circle cx="143" cy="104" r="3.2" fill="#fff"/></g>`;
+  const mouth=mood==='hi'?`<path d="M104 130 q16 20 32 0 z" fill="#3B2350"/><path d="M111 137 q9 7 18 0" fill="#F07A9C"/>`
+    :mood==='lo'?`<path d="M110 138 q10 -5 20 0" fill="none" stroke="#3B2350" stroke-width="4.5" stroke-linecap="round"/>`
+    :`<path d="M108 132 q12 11 24 0" fill="none" stroke="#3B2350" stroke-width="4.5" stroke-linecap="round"/>`;
+  const extra=mood==='hi'?`<g class="spk"><path d="M40 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M196 92 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M200 40 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/></g>`
+    :mood==='lo'?`<g class="zz"><text x="186" y="64">z</text><text x="200" y="44">z</text></g>`:'';
+  const tip=P.tips[batTip%P.tips.length];
+  return `<div class="batw ph-${ph}">
+   <button class="bat" data-a="batTap" aria-label="Energie heute etwa ${e} Prozent, ${esc(P.n)}. Antippen für einen Tipp.">
+    <svg viewBox="0 0 240 260" aria-hidden="true">
+     <defs><linearGradient id="bfill" x1="0" y1="1" x2="0" y2="0"><stop class="bf1" offset="0"/><stop class="bf2" offset="1"/></linearGradient>
+      <clipPath id="bclip"><rect x="62" y="52" width="116" height="176" rx="32"/></clipPath></defs>
+     <ellipse cx="120" cy="248" rx="58" ry="7" class="bsh"/>
+     <rect x="96" y="30" width="48" height="24" rx="10" class="bcap"/>
+     <rect x="56" y="46" width="128" height="188" rx="38" class="bbody"/>
+     <g clip-path="url(#bclip)"><g class="bliq" style="--lvl:${lvl}px">
+       <path class="w2" d="${wave(lvl+4,7)}" fill="url(#bfill)" opacity=".55"/>
+       <path class="w1" d="${wave(lvl,9)}" fill="url(#bfill)"/></g>
+       <rect x="70" y="58" width="16" height="120" rx="8" fill="#fff" opacity=".35"/></g>
+     <g class="bface">${eyes}<ellipse cx="86" cy="126" rx="9" ry="5.5" fill="#F7A1BA" opacity=".7"/><ellipse cx="154" cy="126" rx="9" ry="5.5" fill="#F7A1BA" opacity=".7"/>${mouth}</g>
+     <text x="120" y="${Math.max(lvl+44,196)}" text-anchor="middle" class="bpct">${e}%</text>
+     ${extra}
+    </svg></button>
+   <div class="bbub" role="status">${esc(tip)}</div>
+   <p class="blab"><b>${esc(P.t)}</b> · ${esc(P.n)}, Zyklustag ${cd}${adj.length?` · angepasst: ${esc(adj.join(', '))}`:''}</p>
+   <p class="bnote">Grobe Schätzung nach Zyklusphase. Jeder Körper ist anders. Tippe auf den Akku für einen Tipp.</p>
+  </div>`;
+}
 function vHeute(m){
   const t=todayS(),c=m.cur;
   if(!c)return page(`<div class="hero"><div class="bloomwrap">${flowerPlain(bloomNext?'bloom':'')}</div><h2>Wann begann deine letzte Blutung?</h2><p>Sobald der erste Tag eingetragen ist, rechne ich deine Testtage aus.</p></div>
@@ -1173,9 +1270,12 @@ function vHeute(m){
   if(dd.mucus)list.push(dd.mucus);
   if(dd.temp)list.push(String(dd.temp).replace('.',',')+' °C');
   (dd.symptoms||[]).forEach(x=>list.push(x));
-  return page(`<div class="hero"><div class="bloomwrap">${flower(m,c,N,{day:cd,bloom:bloomNext})}</div>
+  const fl=S.settings.hero==='flower';
+  return page(`<div class="hero">
+    <div class="hsw" role="group" aria-label="Ansicht"><button data-a="hero" data-v="bat" aria-pressed="${!fl}">⚡ Energie</button><button data-a="hero" data-v="flower" aria-pressed="${fl}">✿ Zyklus</button></div>
+    ${fl?`<div class="bloomwrap">${flower(m,c,N,{day:cd,bloom:bloomNext})}</div>`:battery(m,c,cd)}
     ${phaseBar(m)}
-    <ul class="keys"><li><i class="k-t"></i>Testtag</li><li><i class="k-p"></i>Test positiv</li><li><i class="k-e"></i>Kräftig: vergangene Tage · Blass: Vorhersage</li></ul>
+    ${fl?`<ul class="keys"><li><i class="k-t"></i>Testtag</li><li><i class="k-p"></i>Test positiv</li><li><i class="k-e"></i>Kräftig: vergangene Tage · Blass: Vorhersage</li></ul>`:''}
     <h2>${esc(st.h)}</h2><p>${esc(st.d)}</p></div>
   ${st.preg?`<button class="btn full" style="margin-bottom:10px" data-a="newtest" data-v="${t}" data-k="hcg">Schwangerschaftstest eintragen</button>`:''}
   <div class="acts"><button class="btn ${st.preg?'line':''}" data-a="newtest" data-v="${t}">Ovulationstest eintragen</button><button class="btn line" data-a="day" data-v="${t}">Blutung eintragen</button></div>
@@ -1649,6 +1749,10 @@ const A={
   tab(e){A.ovclose();if(e.dataset.v==='kal'&&tab!=='kal')kSel=null;tab=e.dataset.v;qdel=null;if(tab==='heute')bloomNext=true;window.scrollTo(0,0);renderApp()},
   close(){if(SHEET&&SHEET.t==='test'){const b=TF&&TF.back;dropPreview();if(b){TF=null;openSheet({t:'day',date:b});return}}if(KEY&&SHEET&&SHEET.t==='day')persist();closeSheet()},
   day(e){openSheet({t:'day',date:e.dataset.v})},
+  hero(e){S.settings.hero=e.dataset.v;persist();renderApp()},
+  batTap(e){batTip++;const w=e.closest('.batw');const m=model(),c=m.cur;if(!w||!c)return;const {ph}=energyOf(m,c,m.T-c.start+1),P=BAT_PH[ph];
+    w.querySelector('.bbub').textContent=P.tips[batTip%P.tips.length];e.classList.remove('jump');void e.offsetWidth;e.classList.add('jump');
+    const b=w.querySelector('.bbub');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')},
   ksel(e){kSel=e.dataset.v;renderApp();requestAnimationFrame(()=>{const el=$('.dd');if(el&&el.getBoundingClientRect().top>innerHeight*.6)el.scrollIntoView({behavior:'smooth',block:'start'})})},
   first(){openSheet({t:'first'})},
   mon(e){vm+=+e.dataset.v;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}renderApp()},
