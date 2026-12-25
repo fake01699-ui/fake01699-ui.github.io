@@ -620,7 +620,8 @@ function model(){
   const done=cycles.filter(c=>c.len!=null&&c.len>=15&&c.len<=60).slice(-6);
   const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
   const avgLen=avg(done.map(c=>c.len));
-  const L=avgLen??null;
+  const setL=+S.settings.cycleLen||null;
+  const L=done.length>=3?avgLen:(setL&&setL>=20&&setL<=45?setL:(avgLen??null)); // eigene Angabe gilt, bis 3 Zyklen eingetragen sind
   const avgBleed=avg(cycles.slice(0,-1).slice(-6).map(c=>c.flows.length).filter(n=>n>0));
   const cur=cycles.filter(c=>c.start<=T).pop()||null;
   let nextStart=null,planFrom=null,planEnd=null;
@@ -683,6 +684,7 @@ function windowCard(m){
    ${p.ov!=null?`<div class="twr${T>=p.ov-5&&T<=p.ov+1?' now':''}"><span class="dot fertp" aria-hidden="true"></span><span><b>Fruchtbare Tage: ${esc(fs(p.ov-5))} bis ${esc(fs(p.ov+1))}</b><small>Zyklustag ${cd(p.ov-5)} bis ${cd(p.ov+1)} (geschätzt) · die besten Tage für Sex sind die 2 bis 3 Tage vor dem Eisprung und der Eisprungtag</small></span></div>`:''}
    ${p.ov!=null?`<div class="twr"><span class="dot plan2 ovd" aria-hidden="true"></span><span><b>Eisprung erwartet: ${esc(wd(p.ov))}</b><small>Zyklustag ${cd(p.ov)} · ${p.src==='pos'?'geschätzt aus deinen bisherigen positiven Tests':`geschätzt aus ${m.L} Tagen Zykluslänge`}. Ein positiver Test zeigt den Eisprung genauer an.</small></span></div>`
    :`<div class="twr"><span class="dot plan2 ovd" aria-hidden="true"></span><span><b>Eisprung: noch nicht berechenbar</b><small>Sobald ein ganzer Zyklus eingetragen ist, schätze ich deinen Eisprung.</small></span></div>`}
+   ${m.nextStart!=null?`<div class="twr"><span class="dot pred" aria-hidden="true"></span><span><b>Nächste Periode: um ${esc(fs(m.nextStart))}</b><small>bei ${m.L} Tagen Zykluslänge</small></span></div>`:''}
    <button class="link" data-a="tab" data-v="tests">Testplan mit allen Tipps ansehen</button></section>`;
 }
 function planCard(m){
@@ -1353,7 +1355,8 @@ function vVerlauf(m){
   if(revs.length)body+=`<h3 class="cyc">Rückblick</h3>`+revs.map(c=>review(m,c)).join('');
   const days=S.lastBackup?Math.floor(m.T-num(S.lastBackup)):null;
   body+=`<details id="set" ${settingsOpen?'open':''}><summary>Einstellungen und Backup</summary>
-  <p class="muted small" style="margin:4px 0 8px">Deine Zykluslänge rechnet die App selbst aus, sobald ein Zyklus vollständig ist.</p>
+  <label class="f" style="margin:6px 0 4px"><span>Deine übliche Zykluslänge (Tage)</span><input type="number" inputmode="numeric" min="20" max="45" data-i="cycleLen" value="${esc(S.settings.cycleLen||'')}" placeholder="z. B. 28"></label>
+  <p class="muted small" style="margin:0 0 10px">${m.done.length>=3?`Die App rechnet jetzt mit deinem Durchschnitt aus ${m.done.length} Zyklen: ${m.avgLen} Tage.`:`Wird für Vorhersagen genutzt, bis 3 Zyklen eingetragen sind.${m.avgLen?` Aus deinen bisherigen Einträgen ergeben sich ${m.avgLen} Tage.`:''}`}</p>
   <button class="st" data-a="backup">Backup erstellen<small>${days==null?'Noch kein Backup gemacht':days===0?'Letztes Backup heute':`Letztes Backup vor ${days} ${days===1?'Tag':'Tagen'}`}</small></button>
   <button class="st" data-a="restore">Backup wiederherstellen</button>
   <button class="st" data-a="pw">Passwort ändern</button>
@@ -1728,6 +1731,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;
   const fn=A[el.dataset.a];if(fn)Promise.resolve(fn(el)).catch(err=>{console.error(err);alert('Das hat nicht geklappt. Bitte versuch es noch einmal.')});
 });
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.i==='cycleLen')renderApp()});
 document.addEventListener('toggle',e=>{if(e.target.id==='set')settingsOpen=e.target.open},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='symnew'){e.preventDefault();A.symadd();return}if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('p')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}if(e.key==='Escape'){if($('.light'))$('.light').remove();else if($('.ovl'))A.ovclose();else if(SHEET)A.close()}});
 window.addEventListener('focus',()=>setTimeout(()=>pickerUntil=0,1500));
