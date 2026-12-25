@@ -18,17 +18,18 @@
 <title>Zyklus</title>
 <style>
 :root{
-  --ink:#3B2350; --soft:#6A5380; --line:rgba(59,35,80,.14); --card:rgba(255,255,255,.72);
-  --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
+  --ink:#1E1B2E; --soft:#76708A; --line:rgba(30,27,46,.08); --card:#FFFFFF;
+  --sh:0 1px 2px rgba(20,16,40,.04),0 8px 24px rgba(20,16,40,.06);
+  --serif:system-ui,-apple-system,"SF Pro Display","Segoe UI",Roboto,sans-serif;
   --sans:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --top:env(safe-area-inset-top,0px); --bot:env(safe-area-inset-bottom,0px);
-  --bg1:#D4F2E4; --bg2:#F5FBF2; --blob:#BFEBD5; --accent:#27805F; --accent2:#4FB58F;
+  --bg1:#E6F7F3; --bg2:#F8F8FB; --blob:#BFEBD5; --accent:#0F9D8A; --accent2:#3CC7B0;
 }
-body[data-phase=bleed]{--bg1:#FFD9E3;--bg2:#FFF3F0;--blob:#FFB5C9;--accent:#C92C5C;--accent2:#EE6A8F}
-body[data-phase=fol]{--bg1:#D4F2E4;--bg2:#F5FBF2;--blob:#BFEBD5;--accent:#27805F;--accent2:#4FB58F}
-body[data-phase=fert]{--bg1:#E6D6FF;--bg2:#FFE9F5;--blob:#D8B8FF;--accent:#7A3FE0;--accent2:#C766E0}
-body[data-phase=man]{--bg1:#D3ECF5;--bg2:#F1F8F6;--blob:#B5DDEB;--accent:#1F7A8C;--accent2:#3FA7A0}
-body[data-phase=lut]{--bg1:#DBE2FB;--bg2:#F4EFFB;--blob:#C3CDF5;--accent:#5A6BC8;--accent2:#8E9CE6}
+body[data-phase=bleed]{--bg1:#FFEAF0;--bg2:#F8F8FB;--blob:#FFB5C9;--accent:#E8446E;--accent2:#FF7F9E}
+body[data-phase=fol]{--bg1:#E6F7F3;--bg2:#F8F8FB;--blob:#BFEBD5;--accent:#0F9D8A;--accent2:#3CC7B0}
+body[data-phase=fert]{--bg1:#F1EAFF;--bg2:#F8F8FB;--blob:#D8B8FF;--accent:#7C4DFF;--accent2:#B27CFF}
+body[data-phase=man]{--bg1:#E5F3FA;--bg2:#F8F8FB;--blob:#B5DDEB;--accent:#1689B3;--accent2:#45B5D8}
+body[data-phase=lut]{--bg1:#ECEEFF;--bg2:#F8F8FB;--blob:#C3CDF5;--accent:#5662E6;--accent2:#8B94F2}
 @media (prefers-color-scheme:dark){
  :root{--ink:#F2E9FA;--soft:#BCAAD0;--line:rgba(242,233,250,.16);--card:rgba(44,32,60,.82);color-scheme:dark;
   --bg1:#163328;--bg2:#120F1A;--blob:#1F5A44;--accent:#3FA57E;--accent2:#5DC49D}
@@ -54,7 +55,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 
 .wrap{max-width:560px;margin:0 auto;padding:calc(var(--top) + 14px) 20px calc(var(--bot) + 118px)}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.top h1{font:italic 400 29px/1.1 var(--serif)}
+.top h1{font:700 26px/1.1 var(--serif)}
 .lockb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card)}
 .lockb svg{width:20px;height:20px}
 .link{color:var(--soft);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 2px}
@@ -124,7 +125,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .mk{pointer-events:none}
 .ct1{font:15px var(--sans);fill:var(--soft);text-anchor:middle}
 .ct2{font:400 54px var(--serif);fill:var(--ink);text-anchor:middle}
-.hero h2{font:400 31px/1.15 var(--serif);margin-top:14px}
+.hero h2{font:700 24px/1.2 var(--serif);letter-spacing:-.01em;margin-top:0}
 .hero p{margin:8px auto 0;max-width:330px;color:var(--soft);font-size:16px}
 .acts{display:flex;gap:10px;margin-bottom:10px}
 .acts .btn{flex:1;padding:0 8px;font-size:16px}
@@ -161,7 +162,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .mintro{text-align:center;color:var(--soft);font-size:15px;max-width:340px;margin:12px auto 18px}
 .mcard{background:var(--card);border-radius:24px;padding:14px 16px}
 .mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.mh h2{font:italic 400 24px var(--serif)}
+.mh h2{font:700 21px var(--serif)}
 .chk{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;min-height:52px;border-top:1px solid var(--line)}
 .chk .ce{font-size:20px}
 .chk.on .tick{background:linear-gradient(120deg,var(--accent),var(--accent2));box-shadow:none}
@@ -206,7 +207,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .cmpa button{flex:1;min-height:42px;border-radius:14px;font-size:14px;font-weight:600;color:var(--ink);background:#F3ECF7}
 .ovl{position:fixed;inset:0;z-index:15;background:var(--bg2);overflow:auto;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 24px)}
 .ovl .ovh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.ovl .ovh h3{font:italic 400 22px var(--serif)}
+.ovl .ovh h3{font:700 19px var(--serif)}
 .ovl .ovh button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);font-weight:600}
 .ovl .cmp{gap:14px;padding:14px}
 .ovl .cmpa,.ovl .cmpn{display:none}
@@ -263,7 +264,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .rgex b{font-size:15px}.rgex b.positiv{color:#7A3FE0}.rgex b.ungueltig{color:#A81C49}
 .rgex small{grid-column:2;color:var(--soft);font-size:13px;line-height:1.25;margin-top:2px}
 .rgd{margin-bottom:16px}
-.rgh{font:italic 400 19px var(--serif);margin:16px 0 6px}
+.rgh{font:700 17px var(--serif);margin:16px 0 6px}
 .rgl{margin:0;padding-left:20px}
 .rgl li{margin-bottom:8px;font-size:15px}
 .tcv{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
@@ -287,7 +288,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .mks.h{color:#E0446F;font-weight:700}
 .kindl{display:block;font-size:13px;color:var(--soft);font-weight:600}
 .rev{background:var(--card);border-radius:22px;padding:12px 16px;margin-bottom:10px}
-.rev h3{font:italic 400 19px var(--serif);margin-bottom:6px}
+.rev h3{font:700 17px var(--serif);margin-bottom:6px}
 .rev ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;color:var(--soft)}
 .rev b{display:block;font-size:17px;color:var(--ink)}
 .leg{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
@@ -295,7 +296,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .leg i{width:14px;height:4px;border-radius:2px;display:block}
 .tipcard{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;margin-top:18px;background:var(--card);border-radius:24px;padding:16px 18px}
 .tipe{font-size:34px;line-height:1}
-.tipcard b{display:block;font:italic 400 20px var(--serif);margin-bottom:3px}
+.tipcard b{display:block;font:700 17px var(--serif);margin-bottom:3px}
 .tipt{display:block;font-size:15px;color:var(--soft)}
 .tipm{display:block;margin-top:8px;font-weight:600;color:var(--accent);font-size:15px}
 .tipd{background:#fff;border-radius:20px;padding:2px 16px;margin-bottom:10px}
@@ -324,7 +325,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 
 /* Kalender */
 .mon{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}
-.mon h2{font:400 26px var(--serif)}
+.mon h2{font:700 22px var(--serif)}
 .nav{width:48px;height:48px;font-size:24px;border-radius:50%;background:var(--card)}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;background:var(--card);border-radius:26px;padding:14px 8px 8px}
 .wd{text-align:center;font-size:13px;color:var(--soft);padding-bottom:4px}
@@ -347,7 +348,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .patr .pc{margin-left:auto;flex:none;font-size:12.5px;color:var(--soft);text-align:right}
 .dd{background:var(--card);border-radius:26px;padding:16px 14px 14px;margin:14px 0}
 .ddh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px}
-.ddh h3{font:italic 400 22px var(--serif)}
+.ddh h3{font:700 19px var(--serif)}
 .ddcd{flex:none;font-size:13px;font-weight:600;color:var(--soft)}
 .ddtags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 4px 2px}
 .tg{font-size:12.5px;font-weight:600;border-radius:10px;padding:3px 9px;background:rgba(122,63,224,.1);color:#5E2FB8}
@@ -395,7 +396,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .legend .dot.ovd::after{inset:-3px}
 .dot.fertp{background:linear-gradient(135deg,#C9A8F7,#E9A6D8)}
 .twin{background:var(--card);border-radius:24px;padding:14px 16px 10px;margin:14px 0}
-.twin h3{font:italic 400 21px var(--serif);margin-bottom:6px}
+.twin h3{font:700 18px var(--serif);margin-bottom:6px}
 .twr{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
 .twr .dot{width:26px;height:26px;flex:none;margin-top:2px}
 .twr b{display:block;font-size:16px}.twr small{display:block;font-size:13.5px;color:var(--soft);line-height:1.35}
@@ -414,7 +415,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .legend .mks{width:20px;text-align:center;font-size:15px;flex:none}
 
 /* Tests */
-.cyc{font:italic 400 22px var(--serif);margin:24px 0 10px}
+.cyc{font:700 19px var(--serif);margin:24px 0 10px}
 .t{background:var(--card);border-radius:22px;padding:10px;margin-bottom:10px}
 .t .ph{border-radius:15px;margin-bottom:6px;cursor:zoom-in}
 .t .tin{display:block;width:100%;text-align:left;border-radius:14px}
@@ -428,7 +429,7 @@ svg.fl{display:block;width:100%;height:auto;overflow:visible}
 .strip{display:block;width:15px;height:28px}
 
 /* Verlauf */
-.summary{font:400 25px/1.3 var(--serif);margin:8px 0 22px}
+.summary{font:600 20px/1.35 var(--serif);margin:8px 0 22px}
 .minis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px}
 .mini{text-align:center;font-size:15px;color:var(--soft)}
 .mini svg{margin-bottom:4px}
@@ -451,7 +452,7 @@ textarea{min-height:92px;resize:vertical}
 .gatefl{width:170px;margin:0 auto;animation:turn 90s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
 .gatefl .p{fill:rgba(255,255,255,.2);stroke:rgba(255,255,255,.5);cursor:default}
-.gate h1{font:italic 400 52px/1 var(--serif);margin:18px 0 10px;text-align:center}
+.gate h1{font:800 44px/1 var(--serif);margin:18px 0 10px;text-align:center}
 .gate p{color:#E8DAF5;margin-bottom:20px}
 .gate h1+p{text-align:center}
 .gate .f>span{color:#fff}
@@ -476,7 +477,7 @@ textarea{min-height:92px;resize:vertical}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:linear-gradient(180deg,#fff,var(--bg2));border-radius:30px 30px 0 0;max-height:93dvh;overflow:auto;padding:22px 20px calc(var(--bot) + 24px);max-width:600px;margin:0 auto;animation:up .28s cubic-bezier(.2,.9,.3,1)}
 @keyframes up{from{transform:translateY(40px);opacity:.5}}
 .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
-.sh h2{font:400 27px/1.15 var(--serif)}
+.sh h2{font:700 23px/1.2 var(--serif)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{min-height:44px;padding:0 15px;border-radius:22px;background:var(--bg1);font-size:16px;transition:transform .12s}
 .seg button:active{transform:scale(.94)}
@@ -536,6 +537,50 @@ textarea{min-height:92px;resize:vertical}
  .ctrc{fill:#241A33;fill-opacity:.95}
  .res button{background:#2B2040}
  .fut{fill:rgba(255,255,255,.1)}
+}
+
+/* ===== Moderner Look ===== */
+body{background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 420px) no-repeat,var(--bg2);background-attachment:scroll}
+body::before,body::after{display:none}
+.top h1{letter-spacing:-.02em;font-size:27px}
+.btn{border-radius:18px;min-height:52px;background:var(--accent);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 28%,transparent)}
+.btn.line{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.folic,.tipcard,.twin,.dd,.lg,.cmp,.zv,.pat,.tipd,details#set,.rev,.timerb,.mood,.chips li,.hsw,.bbub,.lightchk,.qwarn{box-shadow:var(--sh)}
+.tabs{background:rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(20,16,40,.12)}
+.tabs button[aria-current=page]{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent)}
+.cyc{letter-spacing:-.01em}
+/* Startseite */
+.hero{margin-bottom:14px}
+.hsw{margin:2px auto 4px;background:var(--card)}
+.hsw button{min-height:34px;font-size:13.5px}
+.bat{width:210px}
+.blab{display:flex;justify-content:center;gap:8px;align-items:center;margin:2px 0 0}
+.bpill{background:var(--accent);color:#fff;font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:14px}
+.bday{font-size:14px;font-weight:600;color:var(--soft)}
+.bbub{margin:6px auto 0}
+.today{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:16px 18px;margin-top:16px;text-align:left}
+.today h2{font-size:19px}
+.today p{margin:4px 0 0;max-width:none;font-size:15px;color:var(--soft)}
+.acts .btn{font-size:15.5px}
+.twin{padding:14px 16px 6px}
+.twh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.twh h3{font:700 17px var(--serif);margin:0}
+.twh .link{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;min-height:36px}
+.twr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.twr .dot{width:22px;height:22px;margin:0}
+.twl{flex:1;font-size:15px;font-weight:500}
+.twl em{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:8px;padding:2px 7px;margin-left:8px;vertical-align:1px}
+.twv{font-size:15px;font-weight:600;color:var(--ink);text-align:right}
+.twr.act .twl{color:var(--accent);font-weight:700}
+.twl{white-space:nowrap}
+.folicw .folic{box-shadow:none}
+.fweek>.small{font-size:13px}
+@media (prefers-color-scheme:dark){
+ :root{--card:#1D1A28;--line:rgba(255,255,255,.08);--sh:0 1px 2px rgba(0,0,0,.3)}
+ body{background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 420px) no-repeat,var(--bg2)}
+ .tabs{background:rgba(29,26,40,.92)}
+ .tabs button[aria-current=page]{background:color-mix(in srgb,var(--accent) 22%,#1D1A28)}
+ .btn{box-shadow:none}
 }
 </style>
 </head>
@@ -710,17 +755,16 @@ function testPlan(m){
 const T1='zwischen 14 und 18 Uhr',T2A='11 bis 13 Uhr',T2B='18 bis 21 Uhr';
 function windowCard(m){
   const c=m.cur,p=m.plan;if(!c||!p||c.pos!=null||m.T>p.end)return '';
-  const cd=n=>n-c.start+1,T=m.T,wd=n=>fW.format(new Date(n*864e5));
-  const st1=T>=p.from1?(T>=p.from2?'läuft':'läuft seit '+fs(p.from1)):'in '+(p.from1-T)+(p.from1-T===1?' Tag':' Tagen');
-  const now2=T>=p.from2&&T<=p.to2;
-  return `<section class="twin" aria-label="Dein Testfenster"><h3>Dein Testfenster</h3>
-   <div class="twr${T>=p.from1&&!now2?' now':''}"><span class="dot plan" aria-hidden="true"></span><span><b>Teststart: ${esc(wd(p.from1))}</b><small>Zyklustag ${cd(p.from1)} · ${esc(st1)} · 1× am Tag, ${T1}</small></span></div>
-   <div class="twr${now2?' now':''}"><span class="dot plan2" aria-hidden="true"></span><span><b>2× am Tag: ${esc(fs(p.from2))} bis ${esc(fs(p.to2))}</b><small>Zyklustag ${cd(p.from2)} bis ${cd(p.to2)} · gegen ${T2A} und ${T2B}${now2?' · jetzt':''}</small></span></div>
-   ${p.ov!=null?`<div class="twr${T>=p.ov-5&&T<=p.ov+1?' now':''}"><span class="dot fertp" aria-hidden="true"></span><span><b>Fruchtbare Tage: ${esc(fs(p.ov-5))} bis ${esc(fs(p.ov+1))}</b><small>Zyklustag ${cd(p.ov-5)} bis ${cd(p.ov+1)} (geschätzt) · die besten Tage für Sex sind die 2 bis 3 Tage vor dem Eisprung und der Eisprungtag</small></span></div>`:''}
-   ${p.ov!=null?`<div class="twr"><span class="dot plan2 ovd" aria-hidden="true"></span><span><b>Eisprung erwartet: ${esc(wd(p.ov))}</b><small>Zyklustag ${cd(p.ov)} · ${p.src==='pos'?'geschätzt aus deinen bisherigen positiven Tests':`geschätzt aus ${m.L} Tagen Zykluslänge`}. Ein positiver Test zeigt den Eisprung genauer an.</small></span></div>`
-   :`<div class="twr"><span class="dot plan2 ovd" aria-hidden="true"></span><span><b>Eisprung: noch nicht berechenbar</b><small>Sobald ein ganzer Zyklus eingetragen ist, schätze ich deinen Eisprung.</small></span></div>`}
-   ${m.nextStart!=null?`<div class="twr"><span class="dot pred" aria-hidden="true"></span><span><b>Nächste Periode: um ${esc(fs(m.nextStart))}</b><small>bei ${m.L} Tagen Zykluslänge</small></span></div>`:''}
-   <button class="link" data-a="tab" data-v="tests">Testplan mit allen Tipps ansehen</button></section>`;
+  const T=m.T,d=n=>esc(fs(n)),dw=n=>esc(new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'numeric',month:'short'}).format(new Date(n*864e5)));
+  const rows=[
+    ['plan','Teststart',dw(p.from1),T>=p.from1&&T<p.from2],
+    ['plan2','2× testen',`${d(p.from2)} – ${d(p.to2)}`,T>=p.from2&&T<=p.to2],
+    p.ov!=null?['fertp','Fruchtbar',`${d(p.ov-5)} – ${d(p.ov+1)}`,T>=p.ov-5&&T<=p.ov+1]:null,
+    p.ov!=null?['plan2 ovd','Eisprung',dw(p.ov),T===p.ov]:null,
+    m.nextStart!=null?['pred','Nächste Periode',dw(m.nextStart),false]:null].filter(Boolean);
+  return `<section class="twin" aria-label="Dein Zyklusfenster"><div class="twh"><h3>Dein Fenster</h3><button class="link" data-a="tab" data-v="tests">Testplan ›</button></div>
+   ${rows.map(([k,l,v,now])=>`<div class="twr${now?' act':''}"><span class="dot ${k}" aria-hidden="true"></span><span class="twl">${l}${now?'<em>jetzt</em>':''}</span><span class="twv">${v}</span></div>`).join('')}
+  </section>`;
 }
 function planCard(m){
   const p=testPlan(m);if(!p)return '';
@@ -821,7 +865,7 @@ function phaseBar(m){
   <div class="mood"><span class="emo" aria-hidden="true">${emo}</span><div><b>${head}</b> <span class="en" role="img" aria-label="Energie ${lvl} von 4">${bars}</span><p>${feel}</p></div></div>`;
 }
 const PHASE_TOP_D={bleed:'#3D1726',fol:'#163328',fert:'#2E1F4E',lut:'#1E2547',man:'#132E38'};
-const PHASE_TOP={bleed:'#FFD9E3',fol:'#D4F2E4',fert:'#E6D6FF',lut:'#DBE2FB',man:'#D3ECF5'};
+const PHASE_TOP={bleed:'#FFEAF0',fol:'#E6F7F3',fert:'#F1EAFF',lut:'#ECEEFF',man:'#E5F3FA'};
 function setPhase(p){
   if(p)document.body.dataset.phase=p;else delete document.body.dataset.phase;
   const dk=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1224,7 +1268,7 @@ const BAT_PH={
   pms:{n:'Vor der Periode',t:'Akku fast leer',tips:['Sei lieb zu dir, die Periode kommt bald.','Früh schlafen gehen lädt deinen Akku am besten.','Wenig Salz und Koffein können Spannungsgefühle lindern.','Ein warmes Bad oder ein Spaziergang hilft gegen Gereiztheit.']},
   late:{n:'Periode überfällig',t:'Akku wartet',tips:['Deine Periode ist später als erwartet.','Ab dem Tag, an dem die Periode fällig war, ist ein Schwangerschaftstest aussagekräftig.','Stress, Reisen oder Krankheit können den Zyklus verschieben.']}
 };
-let batTip=0;
+let batTip=0,batTimer=null;
 function battery(m,c,cd){
   const {e,ph,adj}=energyOf(m,c,cd),P=BAT_PH[ph],mood=e>=75?'hi':e>=48?'mid':'lo';
   const top=58,bot=226,lvl=Math.round(bot-(bot-top)*e/100);
@@ -1237,7 +1281,7 @@ function battery(m,c,cd){
     :`<path d="M108 132 q12 11 24 0" fill="none" stroke="#3B2350" stroke-width="4.5" stroke-linecap="round"/>`;
   const extra=mood==='hi'?`<g class="spk"><path d="M40 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M196 92 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M200 40 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/></g>`
     :mood==='lo'?`<g class="zz"><text x="186" y="64">z</text><text x="200" y="44">z</text></g>`:'';
-  const tip=P.tips[batTip%P.tips.length];
+  const tip=P.tips[Math.max(0,batTip-1)%P.tips.length];
   return `<div class="batw ph-${ph}">
    <button class="bat" data-a="batTap" aria-label="Energie heute etwa ${e} Prozent, ${esc(P.n)}. Antippen für einen Tipp.">
     <svg viewBox="0 0 240 260" aria-hidden="true">
@@ -1254,9 +1298,8 @@ function battery(m,c,cd){
      <text x="120" y="${Math.max(lvl+44,196)}" text-anchor="middle" class="bpct">${e}%</text>
      ${extra}
     </svg></button>
-   <div class="bbub" role="status">${esc(tip)}</div>
-   <p class="blab"><b>${esc(P.t)}</b> · ${esc(P.n)}, Zyklustag ${cd}${adj.length?` · angepasst: ${esc(adj.join(', '))}`:''}</p>
-   <p class="bnote">Grobe Schätzung nach Zyklusphase. Jeder Körper ist anders. Tippe auf den Akku für einen Tipp.</p>
+   <div class="bbub" role="status" hidden>${esc(tip)}</div>
+   <p class="blab"><span class="bpill">${esc(P.n)}</span><span class="bday">Tag ${cd}</span></p>
   </div>`;
 }
 function vHeute(m){
@@ -1274,17 +1317,17 @@ function vHeute(m){
   return page(`<div class="hero">
     <div class="hsw" role="group" aria-label="Ansicht"><button data-a="hero" data-v="bat" aria-pressed="${!fl}">⚡ Energie</button><button data-a="hero" data-v="flower" aria-pressed="${fl}">✿ Zyklus</button></div>
     ${fl?`<div class="bloomwrap">${flower(m,c,N,{day:cd,bloom:bloomNext})}</div>`:battery(m,c,cd)}
-    ${phaseBar(m)}
+    ${fl?phaseBar(m):''}
     ${fl?`<ul class="keys"><li><i class="k-t"></i>Testtag</li><li><i class="k-p"></i>Test positiv</li><li><i class="k-e"></i>Kräftig: vergangene Tage · Blass: Vorhersage</li></ul>`:''}
-    <h2>${esc(st.h)}</h2><p>${esc(st.d)}</p></div>
+    <div class="today"><h2>${esc(st.h)}</h2><p>${esc(st.d)}</p></div></div>
   ${st.preg?`<button class="btn full" style="margin-bottom:10px" data-a="newtest" data-v="${t}" data-k="hcg">Schwangerschaftstest eintragen</button>`:''}
-  <div class="acts"><button class="btn ${st.preg?'line':''}" data-a="newtest" data-v="${t}">Ovulationstest eintragen</button><button class="btn line" data-a="day" data-v="${t}">Blutung eintragen</button></div>
+  <div class="acts"><button class="btn ${st.preg?'line':''}" data-a="newtest" data-v="${t}">＋ Test</button><button class="btn line" data-a="day" data-v="${t}">＋ Blutung</button></div>
   ${list.length?`<ul class="chips">${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   ${windowCard(m)}
   ${(()=>{const prev=m.cycles.filter(x=>x.end!=null).pop();return prev&&prev.end===c.start-1&&cd<=5?`<h3 class="cyc">Rückblick auf deinen letzten Zyklus</h3>${review(m,prev)}`:''})()}
   ${folicCard()}
   ${tipCard(m)}
-  ${m.nextStart!=null&&m.nextStart>m.T&&!/Blutung etwa/.test(st.h)?`<p class="soft">Deine nächste Blutung kommt etwa am ${f(m.nextStart)}.</p>`:''}`);
+  ${!windowCard(m)&&m.nextStart!=null&&m.nextStart>m.T&&!/Blutung etwa/.test(st.h)?`<p class="soft">Deine nächste Blutung kommt etwa am ${f(m.nextStart)}.</p>`:''}`);
 }
 const timerFab=()=>tEnd||isMan()||!['heute','tests'].includes(tab)?'':`<button class="tfab" data-a="timer" aria-label="5-Minuten-Ablese-Timer starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l-1.5 1.5"/></svg>Timer</button>`;
 const timerBtn=()=>`<button class="timerb" data-a="timer" ${tEnd?'disabled':''}><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l-1.5 1.5"/></svg></span><span><b>Ablese-Timer</b><small>${tEnd?'Läuft gerade, oben siehst du die Zeit':'Streifen eingetaucht? 5 Minuten bis zum Ablesen'}</small></span><span class="go">${tEnd?'läuft':'Start'}</span></button>`;
@@ -1581,7 +1624,7 @@ function folicCard(){
   const T=num(todayS()),WD=['So','Mo','Di','Mi','Do','Fr','Sa'],wk=[];
   for(let n=T-6;n<T;n++){const ds=str(n),dn=!!(S.days[ds]||{}).folic;wk.push(`<button class="fw ${dn?'on':''}" data-a="folicd" data-v="${ds}" aria-pressed="${dn}" aria-label="Folsäure am ${esc(f(n))} ${dn?'genommen, tippen zum Entfernen':'nachtragen'}"><small>${n===T-1?'Gestern':WD[new Date(ds+'T12:00').getDay()]}</small><span class="tick" aria-hidden="true">${dn?'✓':''}</span></button>`)}
   return `<div class="folicw"><button class="folic ${on?'on':''}" data-a="folic" aria-pressed="${on}"><span class="tick" aria-hidden="true">${on?'✓':''}</span><span><b>${on?'Folsäure genommen':'Folsäure heute genommen?'}</b><span class="muted small">${k?`${k} ${k===1?'Tag':'Tage'} in Folge`:'Tippen zum Abhaken'}</span></span></button>
-  <div class="fweek"><span class="muted small">Vergessen? Tippe auf den Tag zum Nachtragen</span><div class="fwr">${wk.join('')}</div></div></div>`;
+  <div class="fweek"><span class="muted small">Vergessen? Tag antippen zum Nachtragen</span><div class="fwr">${wk.join('')}</div></div></div>`;
 }
 function tipCard(m){
   const cur=m.cur?dayPhase(m,m.cur,m.T).p:null;
@@ -1751,8 +1794,8 @@ const A={
   day(e){openSheet({t:'day',date:e.dataset.v})},
   hero(e){S.settings.hero=e.dataset.v;persist();renderApp()},
   batTap(e){batTip++;const w=e.closest('.batw');const m=model(),c=m.cur;if(!w||!c)return;const {ph}=energyOf(m,c,m.T-c.start+1),P=BAT_PH[ph];
-    w.querySelector('.bbub').textContent=P.tips[batTip%P.tips.length];e.classList.remove('jump');void e.offsetWidth;e.classList.add('jump');
-    const b=w.querySelector('.bbub');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')},
+    const b=w.querySelector('.bbub');b.textContent=P.tips[(batTip-1)%P.tips.length];b.hidden=false;e.classList.remove('jump');void e.offsetWidth;e.classList.add('jump');
+    b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(batTimer);batTimer=setTimeout(()=>{b.hidden=true},7000)},
   ksel(e){kSel=e.dataset.v;renderApp();requestAnimationFrame(()=>{const el=$('.dd');if(el&&el.getBoundingClientRect().top>innerHeight*.6)el.scrollIntoView({behavior:'smooth',block:'start'})})},
   first(){openSheet({t:'first'})},
   mon(e){vm+=+e.dataset.v;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}renderApp()},
